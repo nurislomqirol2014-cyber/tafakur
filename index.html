@@ -29,7 +29,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg); color: var(--text); transition: 0.3s; }
 
-    /* 2 DAQIQALIK SALOM EKRANI */
+    /* 2 SONIYALIK SALOM EKRANI */
     #welcome-screen {
       position: fixed;
       inset: 0;
@@ -292,11 +292,11 @@
 </head>
 <body>
 
-  <!-- 2 DAQIQALIK SALOM EKRANI -->
+  <!-- 2 SONIYALIK SALOM EKRANI -->
   <div id="welcome-screen">
     <h1>Salom! 👋</h1>
     <p><strong>TAFAKKUR</strong> platformasiga xush kelibsiz! Bu yerda Mutolaa’dan farqli ravishda 520+ kitobni o‘qish va eshitish bilan birga, test ishlash, qahramon fikri bilan tanishish, sertifikat olish va do‘stlarga tavsiya qilish mumkin.</p>
-    <div class="timer-badge">⏳ Kirish oynasi yopilishiga: <span id="countdown">02:00</span></div>
+    <div class="timer-badge">⏳ Kirish oynasi yopilishiga: <span id="countdown">00:02</span></div>
     <button class="enter-btn" onclick="closeWelcome()">🚀 Ilovaga kirish</button>
   </div>
 
@@ -336,3 +336,417 @@
 
     <div id="catalog-section">
       <div class="books-grid" id="books-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <div id="certificates-section" style="display:none;">
+      <h3 style="margin-bottom:14px;">🎓 Siz olgan sertifikatlar:</h3>
+      <div id="cert-list"></div>
+    </div>
+  </div>
+
+  <!-- O'QISH VA TINGLASH OYNASI -->
+  <div class="modal" id="reader-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeReader()">✕</button>
+      <h2 id="reader-title"></h2>
+      <p id="reader-author" style="color:var(--muted);"></p>
+
+      <div class="reader-controls">
+        <button class="btn btn-listen" onclick="speakBook()">🔊 Tinglash</button>
+        <button class="btn btn-share" onclick="stopSpeech()">⏹ To‘xtatish</button>
+        <button class="btn btn-share" onclick="changeFont(2)">A+</button>
+        <button class="btn btn-share" onclick="changeFont(-2)">A-</button>
+        <button class="btn btn-quiz" onclick="openQuizFromReader()">📝 Test va Sertifikat</button>
+        <button class="btn btn-read" onclick="shareBook(currentBook)">🤝 Do‘stga tavsiya</button>
+      </div>
+
+      <div class="reader-text" id="reader-content"></div>
+
+      <div class="hero-box">
+        <strong>🎭 Asar qahramoni bilan savol-javob (Mutolaadan farq):</strong>
+        <div class="hero-btns">
+          <button class="btn btn-share" onclick="askHero(0)">Qanday qiyinchilik yengildi?</button>
+          <button class="btn btn-share" onclick="askHero(1)">Kitobxonga qanday nasihat berasiz?</button>
+        </div>
+        <p id="hero-answer" style="margin-top:10px;font-weight:600;color:var(--secondary);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEST VA SERTIFIKAT OYNASI -->
+  <div class="modal" id="quiz-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeQuiz()">✕</button>
+      <h2 id="quiz-title">📝 Test</h2>
+      <p style="color:var(--muted);margin-bottom:12px;">Barcha savollarga to‘g‘ri javob bersangiz, sertifikat beriladi.</p>
+      <input type="text" id="reader-name-input" placeholder="Ism-familiyangizni kiriting..." style="width:100%;padding:12px;border-radius:10px;border:2px solid var(--border);margin-bottom:12px;" />
+      <div id="quiz-container"></div>
+      <button class="btn btn-quiz" style="width:100%;padding:13px;margin-top:12px;" onclick="submitQuiz()">✅ Testni yakunlash va Sertifikat olish</button>
+      <div id="cert-result"></div>
+    </div>
+  </div>
+
+  <script>
+    // 2 SONIYA TAYMER
+    let secondsLeft = 2;
+    const countdownEl = document.getElementById('countdown');
+    const welcomeInterval = setInterval(() => {
+      secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(Math.max(0, secondsLeft % 60)).padStart(2, '0');
+      countdownEl.textContent = `${m}:${s}`;
+      if (secondsLeft <= 0) closeWelcome();
+    }, 1000);
+
+    function closeWelcome() {
+      clearInterval(welcomeInterval);
+      document.getElementById('welcome-screen').style.display = 'none';
+    }
+
+    // 520 TA KITOB
+    const baseBooks = [
+      {
+        title: "Alpomish",
+        author: "O‘zbek xalq dostoni",
+        genre: "Ertak va Doston",
+        icon: "🏹",
+        color: "linear-gradient(135deg, #ef4444, #f97316)",
+        desc: "El-yurt tinchligi, mardlik va sadoqat haqidagi buyuk xalq dostoni.",
+        text: "Qo‘ng‘irot elida ulg‘aygan Hakimbek (Alpomish) o‘z xalqining sha’ni, do‘stlik va sadoqat yo‘lida og‘ir sinovlardan mardona o‘tadi. Doston halollik, jasorat va birlik insonni har qanday qiyinchilikdan olib chiqishini ko‘rsatadi.",
+        heroReplies: [
+          "Sinovlarda faqat kuch emas, balki aql, sabr va do‘stlarga sadoqat yordam berdi.",
+          "Hech qachon o‘z elingiz, so‘zingiz va do‘stlaringizga xiyonat qilmang!"
+        ],
+        quiz: [
+          { q: "Alpomishning asl ismi nima?", options: ["Hakimbek", "Yodgor", "Qorajon"], ans: 0 },
+          { q: "Alpomish qaysi eldan?", options: ["Qo‘ng‘irot", "Barlos", "Qipchoq"], ans: 0 }
+        ]
+      },
+      {
+        title: "Robinzon Kruzo",
+        author: "Daniel Defo",
+        genre: "Sarguzasht",
+        icon: "🏝️",
+        color: "linear-gradient(135deg, #0284c7, #38bdf8)",
+        desc: "Kimsasiz orolda mehnat va iroda bilan omon qolgan dengizchi hikoyasi.",
+        text: "Kema halokatidan keyin kimsasiz orolda qolgan Robinzon Kruzo umidsizlikka berilmaydi. U boshpana quradi, ekin ekadi, vaqt hisobini yuritadi va keyinchalik Juma ismli hamroh topib, o‘z yurtiga qaytishga erishadi.",
+        heroReplies: [
+          "Eng katta qiyinchilik yolg‘izlik va qo‘rquv edi — ularni mehnat va tartib bilan yengdim.",
+          "Qanday vaziyatda ham reja tuzing, o‘rganing va umidni uzmang."
+        ],
+        quiz: [
+          { q: "Orolda topilgan hamrohning ismi nima?", options: ["Juma", "Chorshanba", "Yakshanba"], ans: 0 },
+          { q: "Muallif kim?", options: ["Daniel Defo", "Jyul Vern", "Mark Tven"], ans: 0 }
+        ]
+      },
+      {
+        title: "Tom Soyerning sarguzashtlari",
+        author: "Mark Tven",
+        genre: "Sarguzasht",
+        icon: "⛵",
+        color: "linear-gradient(135deg, #16a34a, #4ade80)",
+        desc: "Topqir va sho‘x Tom Soyer hamda Geklberri Finning sarguzashtlari.",
+        text: "Missisipi bo‘yidagi shaharchada yashovchi Tom Soyer o‘z topqirligi bilan zerikarli ishni ham qiziqarli o‘yinga aylantira oladi. U do‘stlari bilan birga sarguzashtlarga sho‘ng‘iydi va haqiqiy jasoratni ko‘rsatadi.",
+        heroReplies: [
+          "Zerikishni o‘yin va topqirlik bilan yengish mumkin, lekin rostgo‘ylik eng muhimi.",
+          "Har kuni yangi narsa o‘rganing va do‘stlaringizni qadrlang."
+        ],
+        quiz: [
+          { q: "Tomning yaqin do‘sti kim?", options: ["Geklberri Finn", "Garri", "Artur"], ans: 0 },
+          { q: "Asar muallifi kim?", options: ["Mark Tven", "Charlz Dikkens", "Jek London"], ans: 0 }
+        ]
+      }
+    ];
+
+    const extraTitles = [
+      "O‘tkan kunlar", "Kichkina shahzoda", "Sariq devni minib", "Shum bola", "Kecha va kunduz",
+      "Mehrobdan chayon", "Yulduzli tunlar", "Navoiy", "Ulug‘bek xazinasi", "Dunyoning ishlari",
+      "Ikki eshik orasi", "O‘n besh yoshli kapitan", "Sirli orol", "Alisa mo‘jizalar mamlakatida",
+      "Graf Monte-Kristo", "Qor malikasi", "Zumrad va Qimmat", "Atom odatlar", "Alkimyogar", "Oq kema"
+    ];
+
+    const genres = ["O‘zbek adabiyoti", "Jahon klassikasi", "Sarguzasht", "Ertak va Doston", "Ilm va Muvaffaqiyat"];
+    const icons = ["📘", "📗", "📙", "📕", "✨", "🌟", "🧭", "💡"];
+    const colors = [
+      "linear-gradient(135deg, #f97316, #fb923c)",
+      "linear-gradient(135deg, #2563eb, #60a5fa)",
+      "linear-gradient(135deg, #059669, #34d399)",
+      "linear-gradient(135deg, #7c3aed, #a78bfa)"
+    ];
+
+    const allBooks = [];
+    for (let i = 0; i < 520; i++) {
+      if (i < baseBooks.length) {
+        allBooks.push({ id: i + 1, ...baseBooks[i] });
+      } else {
+        const name = extraTitles[i % extraTitles.length];
+        const part = Math.floor(i / extraTitles.length) + 1;
+        const genre = genres[i % genres.length];
+        allBooks.push({
+          id: i + 1,
+          title: part > 1 ? `${name} (${part}-qism)` : name,
+          author: genre === "O‘zbek adabiyoti" ? "O‘zbek adabiyoti xazinasi" : "Jahon adabiyoti durdonasi",
+          genre,
+          icon: icons[i % icons.length],
+          color: colors[i % colors.length],
+          desc: `«${name}» — o‘qish, tinglash va test orqali bilimni mustahkamlash uchun maxsus asar.`,
+          text: `«${name}» asari inson tafakkuri, odob-axloqi va hayotiy tajribasini boyitadi.\n\nQahramonlar yo‘lida uchragan sinovlar halollik, ilm va matonat bilan yengib o‘tiladi. Siz ushbu kitobni ovozli tinglashingiz, test ishlashingiz va sertifikat olishingiz mumkin.`,
+          heroReplies: [
+            "Eng katta kuch — bilim, sabr va to‘g‘ri tanlovda.",
+            "Har kuni o‘qish va o‘rganishni odat qiling!"
+          ],
+          quiz: [
+            { q: `«${name}» asari nimaga undaydi?`, options: ["Bilim, halollik va matonatga", "Vaqt isrof qilishga", "Beparvolikka"], ans: 0 },
+            { q: "Kitob qaysi janrga kiritilgan?", options: [genre, "Sport qoidalari", "Telefon yo‘riqnomasi"], ans: 0 }
+          ]
+        });
+      }
+    }
+
+    let filteredBooks = [...allBooks];
+    let currentPage = 1;
+    const perPage = 12;
+    let currentBook = null;
+    let fontSize = 18;
+    let xp = Number(localStorage.getItem('tafakkur_xp') || 0);
+    let certificates = JSON.parse(localStorage.getItem('tafakkur_certs') || '[]');
+
+    document.getElementById('xp-count').textContent = xp;
+    document.getElementById('cert-count').textContent = certificates.length;
+
+    function renderBooks() {
+      const grid = document.getElementById('books-grid');
+      grid.innerHTML = '';
+      const start = (currentPage - 1) * perPage;
+      const items = filteredBooks.slice(start, start + perPage);
+
+      items.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+          <div>
+            <div class="book-cover" style="background:${book.color}">
+              <span class="genre-tag">${book.genre}</span>
+              ${book.icon}
+            </div>
+            <div class="book-title">#${book.id}. ${book.title}</div>
+            <div class="book-author">✍️ ${book.author}</div>
+            <div class="book-desc">${book.desc}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-read" onclick="openReader(${book.id})">📖 O‘qish</button>
+            <button class="btn btn-listen" onclick="openAndListen(${book.id})">🎧 Tinglash</button>
+            <button class="btn btn-quiz" onclick="openQuiz(${book.id})">📝 Test</button>
+            <button class="btn btn-share" onclick="shareBookById(${book.id})">🤝 Tavsiya</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const totalPages = Math.ceil(filteredBooks.length / perPage) || 1;
+      document.getElementById('pagination').innerHTML = `
+        <button class="tab-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">⬅️ Oldingi</button>
+        <strong>Sahifa ${currentPage} / ${totalPages}</strong>
+        <button class="tab-btn" ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">Keyingi ➡️</button>
+      `;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderBooks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterBooks() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const g = document.getElementById('genre-select').value;
+      filteredBooks = allBooks.filter(b =>
+        (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)) &&
+        (g === 'all' || b.genre === g)
+      );
+      currentPage = 1;
+      renderBooks();
+    }
+
+    function openReader(id) {
+      currentBook = allBooks.find(b => b.id === id);
+      document.getElementById('reader-title').textContent = currentBook.title;
+      document.getElementById('reader-author').textContent = `Muallif: ${currentBook.author} • Janr: ${currentBook.genre}`;
+      document.getElementById('reader-content').textContent = currentBook.text;
+      document.getElementById('hero-answer').textContent = '';
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function openAndListen(id) {
+      openReader(id);
+      speakBook();
+    }
+
+    function closeReader() {
+      stopSpeech();
+      document.getElementById('reader-modal').classList.remove('open');
+    }
+
+    function speakBook() {
+      if (!('speechSynthesis' in window)) {
+        alert("Brauzeringiz ovozli o‘qishni qo‘llab-quvvatlamaydi.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(`${currentBook.title}. ${currentBook.text}`);
+      utter.lang = 'uz-UZ';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function changeFont(d) {
+      fontSize = Math.max(14, Math.min(28, fontSize + d));
+      document.getElementById('reader-content').style.fontSize = fontSize + 'px';
+    }
+
+    function askHero(idx) {
+      if (currentBook && currentBook.heroReplies) {
+        document.getElementById('hero-answer').textContent = `💬 ${currentBook.heroReplies[idx]}`;
+      }
+    }
+
+    let userAnswers = {};
+
+    function openQuizFromReader() {
+      closeReader();
+      openQuiz(currentBook.id);
+    }
+
+    function openQuiz(id) {
+      currentBook = allBooks.find(b => b.id === id);
+      userAnswers = {};
+      document.getElementById('quiz-title').textContent = `📝 «${currentBook.title}» testi`;
+      document.getElementById('cert-result').innerHTML = '';
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+
+      currentBook.quiz.forEach((qItem, qIdx) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '14px';
+        div.innerHTML = `<p style="font-weight:700;margin-bottom:6px;">${qIdx + 1}. ${qItem.q}</p>`;
+        qItem.options.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            userAnswers[qIdx] = oIdx;
+            div.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          };
+          div.appendChild(btn);
+        });
+        box.appendChild(div);
+      });
+
+      document.getElementById('quiz-modal').classList.add('open');
+    }
+
+    function closeQuiz() {
+      document.getElementById('quiz-modal').classList.remove('open');
+    }
+
+    function submitQuiz() {
+      const name = document.getElementById('reader-name-input').value.trim() || "Faol Kitobxon";
+      let correct = 0;
+      currentBook.quiz.forEach((qItem, idx) => {
+        if (userAnswers[idx] === qItem.ans) correct++;
+      });
+
+      if (correct === currentBook.quiz.length) {
+        xp += 50;
+        localStorage.setItem('tafakkur_xp', xp);
+        document.getElementById('xp-count').textContent = xp;
+
+        const cert = { user: name, book: currentBook.title, date: new Date().toLocaleDateString('uz-UZ') };
+        certificates.unshift(cert);
+        localStorage.setItem('tafakkur_certs', JSON.stringify(certificates));
+        document.getElementById('cert-count').textContent = certificates.length;
+
+        document.getElementById('cert-result').innerHTML = `
+          <div class="cert-frame">
+            <div>🏅 RASMIY SERTIFIKAT 🏅</div>
+            <h2>TAFAKKUR KITOBXONI</h2>
+            <p>Ushbu sertifikat egasi:</p>
+            <div class="cert-name">${cert.user}</div>
+            <p><strong>«${cert.book}»</strong> kitobi bo‘yicha testni muvaffaqiyatli topshirgani uchun berildi!</p>
+            <p style="margin-top:8px;font-size:0.85rem;">Sana: ${cert.date}</p>
+            <button class="btn btn-read" style="margin-top:12px;" onclick="shareBook(currentBook)">🤝 Do‘stlarga tavsiya qilish</button>
+          </div>
+        `;
+      } else {
+        document.getElementById('cert-result').innerHTML = `
+          <p style="color:#ef4444;font-weight:bold;margin-top:10px;">
+            Natija: ${correct} / ${currentBook.quiz.length}. Sertifikat uchun barcha savollarni to‘g‘ri toping!
+          </p>
+        `;
+      }
+    }
+
+    function shareBookById(id) {
+      shareBook(allBooks.find(b => b.id === id));
+    }
+
+    function shareBook(book) {
+      const msg = `📚 TAFAKKUR ilovasida «${book.title}» kitobini o‘qish, tinglash va test yechish mumkin! Kirib ko‘r: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: book.title, text: msg, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(msg);
+        alert("Tavsiya matni nusxalandi! Do‘stlaringizga yuboring.");
+      }
+    }
+
+    function inviteFriends() {
+      const msg = `🚀 TAFAKKUR — 520 ta kitob, audio tinglash, test va sertifikat ilovasi! ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "TAFAKKUR", text: msg, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(msg);
+        alert("Do‘stlarga taklif matni nusxalandi!");
+      }
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('catalog-section').style.display = tab === 'catalog' ? 'block' : 'none';
+      document.getElementById('certificates-section').style.display = tab === 'certificates' ? 'block' : 'none';
+
+      if (tab === 'certificates') {
+        const list = document.getElementById('cert-list');
+        if (!certificates.length) {
+          list.innerHTML = `<p style="color:var(--muted);">Hali sertifikat yo‘q. Istalgan kitobdan <strong>«Test»</strong> tugmasini bosib sertifikat oling!</p>`;
+        } else {
+          list.innerHTML = certificates.map(c => `
+            <div class="cert-frame" style="margin-bottom:14px;">
+              <h3>🎓 TAFAKKUR SERTIFIKATI</h3>
+              <div class="cert-name">${c.user}</div>
+              <p>Kitob: <strong>«${c.book}»</strong> • Sana: ${c.date}</p>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+    }
+
+    renderBooks();
+  </script>
+</body>
+</html>
