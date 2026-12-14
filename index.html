@@ -3,697 +3,1369 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAFAKKUR — Interaktiv Kitob, Audio va Test Olami</title>
+  <title>ZukkoQuest — 250 Savol va 100 Dars Platformasi</title>
   <style>
     :root {
-      --primary: #ff6b00;
-      --primary-dark: #d95300;
-      --secondary: #2563eb;
-      --accent: #10b981;
-      --purple: #7c3aed;
-      --bg: #fff8f1;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #fed7aa;
-    }
-
-    body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg-grad: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at top left, rgba(255, 107, 0, 0.14), transparent 35%),
-        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.12), transparent 35%),
-        var(--bg);
-      color: var(--text);
+      margin: 0;
       min-height: 100vh;
-      transition: background 0.3s, color 0.3s;
+      background: var(--bg-grad);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* 2 SONIYALIK SALOM EKRANI */
-    #welcome-screen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #ff6b00, #f59e0b, #7c3aed);
-      color: #fff;
+    .frame {
+      width: 100%;
+      max-width: 420px;
+      height: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.16), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* 1. BOSH YUZ */
+    #viewWelcome {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 54%, #ffffff 54%);
+      justify-content: space-between;
+    }
+
+    .w-top-area {
+      padding: 20px 22px 24px;
+    }
+
+    .w-header {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      margin-bottom: 16px;
     }
 
-    #welcome-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
+    .w-brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
     }
 
-    #welcome-screen h1 {
-      font-size: clamp(2.2rem, 6vw, 3.6rem);
-      letter-spacing: 2px;
+    .w-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .w-skip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .hero-panel {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 22px 20px;
+      position: relative;
+      box-shadow: 0 18px 34px -12px rgba(37, 99, 235, 0.42);
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -45px;
+      right: -35px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
-    #welcome-screen p {
-      font-size: 1.15rem;
-      opacity: 0.95;
+    .hero-panel h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px;
+    .hero-panel p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px 22px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-      margin-bottom: 22px;
-    }
-
-    .brand h2 {
-      color: var(--primary);
-      font-size: 1.5rem;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
-    }
-
-    button:hover {
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--secondary);
-      color: #fff;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .books-grid {
+    .meta-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .book-card {
-      background: var(--card);
+    .meta-cell {
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .meta-cell strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .meta-cell span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .w-body {
+      padding: 12px 22px 24px;
+      text-align: center;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .book-cover {
-      height: 170px;
+    .w-body h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .w-body p {
+      margin: 0 auto 14px;
+      max-width: 315px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .get-started-btn {
       width: 100%;
-      position: relative;
+      height: 52px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      justify-content: space-between;
+      padding: 0 18px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
     }
 
-    .book-cover svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .get-started-btn:hover {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
     }
 
-    .book-body {
-      padding: 18px;
-      flex: 1;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .cta-badge {
+      background: rgba(255, 255, 255, 0.14);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 107, 0, 0.14);
-      color: var(--primary);
-      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .book-body h3 {
-      font-size: 1.2rem;
+    /* 2. ASOSIY SAHIFA */
+    .inner-page {
+      padding: 18px 18px 86px;
+      background: #f8fafc;
+    }
+
+    .top-user {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .coin-badge {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .champ-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.45);
+    }
+
+    .champ-card h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .champ-card p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 230px;
+      line-height: 1.4;
+    }
+
+    .pro-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .sec-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .tech-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .pill-mini {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .book-author {
+    .tech-card h4 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tech-card p {
+      margin: 0 0 10px;
+      font-size: 12px;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 10px;
+      line-height: 1.4;
     }
 
-    .book-desc {
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--text);
+    .subj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
 
-    .book-actions {
+    .subj-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 11px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .subj-tile:hover {
+      border-color: #93c5fd;
+    }
+
+    /* 3. DARSLAR EKRANI (100 TA DARS) */
+    .filter-strip {
       display: flex;
-      gap: 10px;
-      padding: 0 18px 18px;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .book-actions button {
+    .chip-tab {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .lesson-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .lesson-subj {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .lesson-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lesson-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .lesson-body {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* 4. TEST EKRANI */
+    .quiz-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      margin-top: 9px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .choice-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .choice-btn.right {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: #7f1d1d;
+    }
+
+    .next-action {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    /* 5. REYTING EKRANI */
+    .lb-banner {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .podium-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .p-item {
       flex: 1;
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
-      margin-bottom: 24px;
+    .p-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #1e293b;
+      margin: 4px 0;
     }
 
-    .panel-header {
+    .p-val {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .p-pillar {
+      border: 1px solid var(--border);
+      border-radius: 14px 14px 6px 6px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #1e293b;
+      display: grid;
+      place-items: center;
+    }
+
+    .p-first {
+      height: 88px;
+      background: linear-gradient(180deg, #dbeafe, #bfdbfe);
+    }
+
+    .p-second {
+      height: 68px;
+      background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
+    }
+
+    .p-third {
+      height: 52px;
+      background: linear-gradient(180deg, #ede9fe, #ddd6fe);
+    }
+
+    .rank-card {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      background: #ffffff;
     }
 
-    .voice-box {
+    /* PASTKI NAVIGATSIYA */
+    .nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: none;
+      justify-content: space-around;
+      padding: 8px 6px;
+    }
+
+    .nav-bar.active {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(124, 58, 237, 0.08);
     }
 
-    select, input[type="range"] {
-      border-radius: 10px;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-    }
-
-    .reader-text {
-      font-size: 1.08rem;
-      line-height: 1.8;
-      margin-bottom: 16px;
-      white-space: pre-line;
-    }
-
-    .quiz-option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin-bottom: 10px;
-      padding: 12px 16px;
+    .nav-item {
+      border: 1px solid transparent;
+      background: none;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .quiz-option.correct {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--accent);
-    }
-
-    .quiz-option.wrong {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #ef4444;
-    }
-
-    .status-note {
-      font-size: 0.9rem;
+      padding: 5px 8px;
+      font-weight: 700;
+      font-size: 10.5px;
       color: var(--muted);
-      margin-top: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item.active {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
     }
   </style>
 </head>
 <body>
-  <div id="welcome-screen">
-    <h1>TAFAKKUR</h1>
-    <p>Interaktiv Kitob, Jonli O‘zbekcha Audio va Test Olami</p>
-  </div>
+  <div class="frame">
+    <!-- 1. BOSH YUZ -->
+    <section id="viewWelcome" class="view active">
+      <div class="w-top-area">
+        <div class="w-header">
+          <div class="w-brand">
+            <span class="w-logo">Z</span>
+            <span>ZukkoQuest</span>
+          </div>
+          <button class="w-skip" onclick="goView('viewHome')">Kirish</button>
+        </div>
 
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h2>TAFAKKUR</h2>
-        <span>Kitob o‘qing, qiziqarli o‘zbekcha ovozda tinglang va bilimingizni sinang</span>
+        <div class="hero-panel">
+          <span class="hero-tag">Intellektual Platforma • v3.0</span>
+          <h2>Bilim va Aniqlik<br>Natija Beradi</h2>
+          <p>5 ta asosiy fan bo‘yicha 100 ta qisqa dars va 250 ta test savollari.</p>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-cell">
+            <strong>5 ta</strong>
+            <span>Asosiy fan</span>
+          </div>
+          <div class="meta-cell">
+            <strong>100 ta</strong>
+            <span>Dars konspekti</span>
+          </div>
+          <div class="meta-cell">
+            <strong>250 ta</strong>
+            <span>Test savoli</span>
+          </div>
+        </div>
       </div>
-      <div class="controls">
-        <button class="btn-outline" id="theme-btn">Tungi / Kunduzgi</button>
-      </div>
-    </header>
 
-    <section class="books-grid" id="books-grid"></section>
-
-    <section class="panel" id="reader-panel">
-      <div class="panel-header">
+      <div class="w-body">
         <div>
-          <span class="badge" id="active-badge">Tanlangan kitob</span>
-          <h2 id="reader-title">Kitobni tanlang</h2>
+          <h1>O‘qing va Bilimingizni<br>Sinovdan O‘tkazing</h1>
+          <p>Ona tili, Matematika, Ingliz tili, Biologiya va Informatika fanlaridan 20 tadan dars va 50 tadan savol.</p>
         </div>
-        <div class="controls">
-          <button class="btn-accent" id="listen-btn">▶ Qiziqarli tinglash</button>
-          <button class="btn-outline" id="stop-btn">⏹ To‘xtatish</button>
-          <button class="btn-secondary" id="open-quiz-btn">Testni boshlash</button>
-        </div>
-      </div>
 
-      <div class="voice-box">
-        <label for="voice-select"><strong>Ovoz:</strong></label>
-        <select id="voice-select"></select>
-
-        <label for="rate-range"><strong>Jonlilik (tezlik):</strong></label>
-        <input type="range" id="rate-range" min="0.8" max="1.25" step="0.05" value="1.02" />
-        <span id="rate-value">1.02x</span>
-      </div>
-
-      <div class="reader-text" id="reader-content"></div>
-      <div class="status-note" id="voice-status">
-        Maslahat: Qurilmada o‘zbekcha (uz-UZ) ovoz bo‘lsa, u avtomatik tanlanadi; bo‘lmasa, eng yaqin tabiiy ovoz va jonli ohang sozlamasi ishlaydi.
+        <button class="get-started-btn" onclick="goView('viewHome')">
+          <span>Boshlash (Get Started)</span>
+          <span class="cta-badge">Kirish →</span>
+        </button>
       </div>
     </section>
 
-    <section class="panel" id="quiz-panel" style="display: none;">
-      <div class="panel-header">
-        <h2 id="quiz-title">Kitob bo‘yicha test</h2>
-        <button class="btn-outline" id="close-quiz-btn">Matnga qaytish</button>
+    <!-- 2. ASOSIY SAHIFA -->
+    <section id="viewHome" class="view inner-page">
+      <div class="top-user">
+        <div class="user-left">
+          <div class="avatar-circle">ZQ</div>
+          <div>
+            <div style="font-weight:800;font-size:14.5px;color:#0f172a;">Zukko Ishtirokchi</div>
+            <div style="font-size:11.5px;color:#64748b;font-weight:600;">Daraja <span id="uLevel">1</span></div>
+          </div>
+        </div>
+        <div class="coin-badge">🪙 <span id="uCoins">0</span> ball</div>
       </div>
-      <div id="quiz-body"></div>
+
+      <div class="champ-card" onclick="openSubject('Barchasi')">
+        <div>
+          <h3>Umumiy Sinov (250 savol)</h3>
+          <p>Barcha 5 ta fandan ketma-ket savollarni ishlab, yuqori reytingga chiqing.</p>
+        </div>
+        <div style="font-size:34px;">🏆</div>
+      </div>
+
+      <div class="pro-card" onclick="goView('viewLessons')">
+        <span>📚 100 ta dars konspektini o‘qish (har fandan 20 ta)</span>
+        <span>›</span>
+      </div>
+
+      <div class="sec-label">
+        <span>Asosiy fanlar bo‘yicha testlar</span>
+        <span style="font-size:11.5px;color:#64748b;font-weight:600;">Har biri 50 savol</span>
+      </div>
+
+      <div class="tech-card" onclick="openSubject('Ona tili')">
+        <span class="pill-mini">Ona tili • 50 savol • 20 dars</span>
+        <h4>Ona tili va Nutq Madaniyati</h4>
+        <p>Imlo qoidalari, so‘z turkumlari, sintaksis, sinonim va antonimlar.</p>
+        <span style="display:inline-block;background:#0f172a;color:#fff;padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;">Testni boshlash →</span>
+      </div>
+
+      <div class="subj-grid">
+        <div class="subj-tile" onclick="openSubject('Ona tili')">📖 Ona tili (50)</div>
+        <div class="subj-tile" onclick="openSubject('Matematika')">📐 Matematika (50)</div>
+        <div class="subj-tile" onclick="openSubject('Ingliz tili')">🇬🇧 Ingliz tili (50)</div>
+        <div class="subj-tile" onclick="openSubject('Biologiya')">🧬 Biologiya (50)</div>
+        <div class="subj-tile" onclick="openSubject('Informatika')">💻 Informatika (50)</div>
+        <div class="subj-tile" onclick="openSubject('Barchasi')">🎯 Barchasi (250)</div>
+      </div>
     </section>
+
+    <!-- 3. DARSLAR SAHIFASI (100 TA DARS) -->
+    <section id="viewLessons" class="view inner-page">
+      <div class="top-user">
+        <strong style="font-size:16px;font-weight:800;">📚 100 ta Dars Konspekti</strong>
+        <div class="coin-badge" id="lessonCountBadge">100 dars</div>
+      </div>
+
+      <div class="filter-strip" id="lessonTabs">
+        <button class="chip-tab active" onclick="filterLessons('Barchasi', this)">Barchasi (100)</button>
+        <button class="chip-tab" onclick="filterLessons('Ona tili', this)">Ona tili (20)</button>
+        <button class="chip-tab" onclick="filterLessons('Matematika', this)">Matematika (20)</button>
+        <button class="chip-tab" onclick="filterLessons('Ingliz tili', this)">Ingliz tili (20)</button>
+        <button class="chip-tab" onclick="filterLessons('Biologiya', this)">Biologiya (20)</button>
+        <button class="chip-tab" onclick="filterLessons('Informatika', this)">Informatika (20)</button>
+      </div>
+
+      <div id="lessonsList"></div>
+    </section>
+
+    <!-- 4. TEST EKRANI -->
+    <section id="viewQuiz" class="view inner-page">
+      <div class="top-user">
+        <strong id="qSubjName" style="font-size:15.5px;font-weight:800;">Ona tili</strong>
+        <div style="display:flex;gap:8px;">
+          <div class="coin-badge" id="qClock">⏱ 20s</div>
+          <div class="coin-badge">🪙 <span id="qCoins">0</span></div>
+        </div>
+      </div>
+
+      <div class="quiz-panel">
+        <div id="qIndexText" style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:6px;">Savol 1 / 50</div>
+        <h3 id="qTitleText" style="margin:0 0 10px;font-size:17.5px;line-height:1.38;font-weight:800;">Savol...</h3>
+        <div id="qChoices"></div>
+        <div id="qNote" style="margin-top:12px;font-weight:700;font-size:13px;min-height:20px;color:#334155;"></div>
+        <button class="next-action" onclick="moveNextQuestion()">Keyingi savol →</button>
+      </div>
+    </section>
+
+    <!-- 5. REYTING EKRANI -->
+    <section id="viewRank" class="view inner-page">
+      <div class="lb-banner">🏆 Reyting Jadvali</div>
+
+      <div class="podium-row">
+        <div class="p-item">
+          <div class="p-title">Madina</div>
+          <div class="p-val">420</div>
+          <div class="p-pillar p-second">2</div>
+        </div>
+        <div class="p-item">
+          <div class="p-title">Siz</div>
+          <div class="p-val" id="pMyVal">0</div>
+          <div class="p-pillar p-first">1</div>
+        </div>
+        <div class="p-item">
+          <div class="p-title">Javohir</div>
+          <div class="p-val">340</div>
+          <div class="p-pillar p-third">3</div>
+        </div>
+      </div>
+
+      <div id="rankList"></div>
+    </section>
+
+    <!-- PASTKI NAVIGATSIYA -->
+    <nav id="navBar" class="nav-bar">
+      <button class="nav-item active" id="nHome" onclick="goView('viewHome')">🏠<span>Asosiy</span></button>
+      <button class="nav-item" id="nLessons" onclick="goView('viewLessons')">📚<span>Darslar</span></button>
+      <button class="nav-item" id="nQuiz" onclick="goView('viewQuiz')">📝<span>Test</span></button>
+      <button class="nav-item" id="nRank" onclick="goView('viewRank')">🏆<span>Reyting</span></button>
+      <button class="nav-item" id="nWelcome" onclick="goView('viewWelcome')">👋<span>Bosh</span></button>
+    </nav>
   </div>
 
   <script>
-    // 2 soniyalik salom ekrani
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        document.getElementById('welcome-screen').classList.add('hidden');
-      }, 2000);
-    });
+    // ==================== 100 TA DARS (HAR FANDAN 20 TA) ====================
+    const lessonsData = [
+      // ONA TILI (20 dars)
+      { subj: "Ona tili", title: "1-dars. O‘zbek alifbosi va tovushlar tizimi", text: "O‘zbek lotin alifbosida 29 ta harf (6 ta unli: a, e, i, o, u, o‘ va 23 ta undosh) hamda tutuq belgisi mavjud." },
+      { subj: "Ona tili", title: "2-dars. Bo‘g‘in va urg‘u qoidalari", text: "So‘zdagi unli tovushlar soni bo‘g‘inlar soniga teng. O‘zbek tilida urg‘u odatda so‘zning oxirgi bo‘g‘iniga tushadi." },
+      { subj: "Ona tili", title: "3-dars. Tutuq belgisi (') imlosi", text: "Ma'no, qal'a, she'r kabi so‘zlarda tutuq belgisi unlini cho‘zish yoki bo‘g‘inlarni ajratish vazifasini bajaradi." },
+      { subj: "Ona tili", title: "4-dars. Sinonimlar (Ma’nodosh so‘zlar)", text: "Shakli har xil, ma’nosi bir-biriga yaqin so‘zlar sinonim deyiladi: chiroyli — go‘zal, dono — aqlli." },
+      { subj: "Ona tili", title: "5-dars. Antonimlar (Zid ma’noli so‘zlar)", text: "Qarama-qarshi ma’noni bildiruvchi so‘zlar antonim deyiladi: oq — qora, baland — past, tez — sekin." },
+      { subj: "Ona tili", title: "6-dars. Omonimlar (Shakldosh so‘zlar)", text: "Talaffuzi va yozilishi bir xil, lekin ma’nosi butunlay boshqa so‘zlar: yoz (fasl) va yoz (fe’l)." },
+      { subj: "Ona tili", title: "7-dars. Paronimlar", text: "Talaffuzi o‘xshash, ammo yozilishi va ma’nosi farqli so‘zlar: asr — asir, xol — hol, shox — shoh." },
+      { subj: "Ona tili", title: "8-dars. Iboralar (Frazeologizmlar)", text: "Ko‘chma ma’noda qo‘llanadigan turg‘un so‘z birikmalari: ko‘zi ochiq (ziyrak), boshiga ko‘tarmoq (e’zozlamoq)." },
+      { subj: "Ona tili", title: "9-dars. Ot so‘z turkumi", text: "Shaxs, narsa, joy va hodisa nomini bildirib, kim? nima? qayer? so‘roqlariga javob beruvchi so‘z turkumi." },
+      { subj: "Ona tili", title: "10-dars. Atoqli va turdosh otlar", text: "Bir turdagi narsalarning umumiy nomi turdosh ot (kitob, shahar), yakka shaxs yoki joy nomi atoqli ot (Samarqand) deyiladi." },
+      { subj: "Ona tili", title: "11-dars. Kelishik qo‘shimchalari", text: "O‘zbek tilida 6 ta kelishik bor: Bosh, Qaratqich (-ning), Tushum (-ni), Jo‘nalish (-ga), O‘rin-payt (-da), Chiqish (-dan)." },
+      { subj: "Ona tili", title: "12-dars. Sifat so‘z turkumi", text: "Narsa va shaxsning belgisini bildirib, qanday? qanaqa? so‘roqlariga javob beradi: mehnatsevar, tiniq, baland." },
+      { subj: "Ona tili", title: "13-dars. Son so‘z turkumi", text: "Narsaning sanog‘i va tartibini bildiradi. Tartib sonlar -inchi/-nchi qo‘shimchasi bilan yasaladi: beshinchi." },
+      { subj: "Ona tili", title: "14-dars. Olmosh va uning turlari", text: "Ot, sifat, son o‘rnida almashinib keluvchi so‘zlar: kishilik (men, sen, u), ko‘rsatish (bu, shu), so‘roq (kim, nima)." },
+      { subj: "Ona tili", title: "15-dars. Fe’l va zamon shakllari", text: "Harakat va holatni bildiruvchi so‘z turkumi. Fe’lning o‘tgan, hozirgi va kelasi zamon shakllari mavjud." },
+      { subj: "Ona tili", title: "16-dars. Ravish so‘z turkumi", text: "Harakatning bajarilish tarzi, payti va o‘rnini bildiradi: tez, bugun, oldinda, astoydil." },
+      { subj: "Ona tili", title: "17-dars. Gapning bosh bo‘laklari", text: "Ega (kim? nima?) va kesim (nima qildi? qanday?) gapning asosiy grammatik markazini tashkil etadi." },
+      { subj: "Ona tili", title: "18-dars. Ikkinchi darajali bo‘laklar", text: "Aniqlovchi, to‘ldiruvchi va hol bosh bo‘laklarga bog‘lanib, gap mazmunini kengaytiradi." },
+      { subj: "Ona tili", title: "19-dars. Tinish belgilari vazifasi", text: "Nuqta, so‘roq, undov gap oxirida; vergul esa uyushiq bo‘laklar va undalmalarni ajratishda ishlatiladi." },
+      { subj: "Ona tili", title: "20-dars. Nutq uslublari", text: "So‘zlashuv, badiiy, ilmiy, rasmiy-idoraviy va publitsistik uslublar nutq vaziyatiga qarab qo‘llanadi." },
 
-    const books = [
-      {
-        id: 'vaqt-qadri',
-        tag: 'Hayotiy hikoya',
-        title: 'Vaqtni boy bermagan sayohatchi',
-        author: 'Tafakkur kutubxonasi',
-        summary: 'Har bir daqiqani kichik kashfiyotga aylantirgan yosh izlanuvchi haqidagi ilhomlantiruvchi hikoya.',
-        coverSvg: `
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff6b00"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="180" fill="url(#g1)"/>
-            <circle cx="320" cy="45" r="55" fill="rgba(255,255,255,0.18)"/>
-            <circle cx="80" cy="150" r="70" fill="rgba(255,255,255,0.12)"/>
-            <rect x="135" y="34" width="130" height="112" rx="14" fill="#ffffff" opacity="0.95"/>
-            <line x1="200" y1="52" x2="200" y2="90" stroke="#ff6b00" stroke-width="5" stroke-linecap="round"/>
-            <line x1="200" y1="90" x2="228" y2="104" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="200" cy="90" r="6" fill="#7c3aed"/>
-          </svg>
-        `,
-        intro: 'Diqqat, do‘stim! Qiziqarli hikoyani boshlaymiz. Qulog‘ingizni ding qiling!',
-        text: `Bir kuni yosh sayohatchi qadimiy shaharga yo‘l oldi. Uning yonida katta xalta emas, balki kichik daftar va qalam bor edi.
-Shahar aholisi shoshilib yurar, lekin ko‘pchilik atrofga qarashga ham ulgurmasdi. Sayohatchi esa har kuni atigi yarim soatni yangi narsa o‘rganishga va ko‘rganlarini yozib borishga ajratdi.
-Bir yil o‘tib, o‘sha yarim soatlik odatlar uning eng katta boyligiga aylandi. Chunki katta yutuqlar ko‘pincha kichik, ammo muntazam qadamlardan tug‘iladi!`,
-        quiz: [
-          {
-            q: 'Sayohatchi har kuni qancha vaqtini yangi narsa o‘rganishga ajratdi?',
-            options: ['Atigi yarim soatni', 'Butun kunni', 'Faqat dam olish kunlari'],
-            answer: 0
-          },
-          {
-            q: 'Hikoyaning asosiy xulosasi nima?',
-            options: [
-              'Katta yutuqlar kichik muntazam qadamlardan tug‘iladi',
-              'Daftar tutish shart emas',
-              'Shoshilish har doim foydali'
-            ],
-            answer: 0
-          }
-        ]
-      },
-      {
-        id: 'yulduzlar-siri',
-        tag: 'Ilmiy sarguzasht',
-        title: 'Tungi osmon va kichik kompas',
-        author: 'Tafakkur kutubxonasi',
-        summary: 'Qorong‘ida yo‘l topishni o‘rgangan ikki do‘stning topqirligi va kuzatuvchanligi haqida.',
-        coverSvg: `
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e1b4b"/>
-                <stop offset="100%" stop-color="#2563eb"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="180" fill="url(#g2)"/>
-            <circle cx="70" cy="40" r="3" fill="#fde047"/>
-            <circle cx="140" cy="28" r="2.5" fill="#fff"/>
-            <circle cx="310" cy="36" r="3" fill="#fde047"/>
-            <circle cx="350" cy="110" r="2.5" fill="#fff"/>
-            <circle cx="200" cy="90" r="46" fill="#ffffff" opacity="0.95"/>
-            <polygon points="200,54 210,90 200,126 190,90" fill="#ef4444"/>
-            <circle cx="200" cy="90" r="6" fill="#1e1b4b"/>
-          </svg>
-        `,
-        intro: 'Qani ketdik! Tungi osmonda qanday sir yashiringan ekan? Birgalikda eshitamiz!',
-        text: `Tog‘ etagida sayr qilayotgan ikki do‘st kech tushganda yo‘ldan biroz adashdi. Ular vahimaga tushish o‘rniga osmonga qaradilar.
-Yulduzlar tiniq porlab turardi. Do‘stlardan biri yulduzlar harakatini kuzatib, shimol tomonni aniq belgiladi.
-Ikkinchisi esa xaritadagi belgilarni solishtirib, xavfsiz so‘qmoqni topdi. Bilim va xotirjamlik eng qorong‘i paytda ham yo‘l ko‘rsata oladi!`,
-        quiz: [
-          {
-            q: 'Do‘stlar yo‘ldan adashganda nima qildilar?',
-            options: [
-              'Vahimaga tushmay, yulduzlar va xaritaga qarab yo‘l topdilar',
-              'Darhol uyga yugurdilar',
-              'Kuzatishni to‘xtatdilar'
-            ],
-            answer: 0
-          },
-          {
-            q: 'Qaysi ikki fazilat ularga yordam berdi?',
-            options: ['Bilim va xotirjamlik', 'Shoshqaloqlik va g‘azab', 'Tashvish va ikkilanish'],
-            answer: 0
-          }
-        ]
-      },
-      {
-        id: 'soz-kuchi',
-        tag: 'Tafakkur va nutq',
-        title: 'Yaxshi so‘zning qanoti',
-        author: 'Tafakkur kutubxonasi',
-        summary: 'Bir og‘iz samimiy so‘z insonning kayfiyatini va munosabatlarni qanday o‘zgartirishi haqida.',
-        coverSvg: `
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#059669"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="180" fill="url(#g3)"/>
-            <path d="M90 120 Q200 35 310 120" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
-            <rect x="135" y="55" width="130" height="72" rx="18" fill="#ffffff"/>
-            <circle cx="175" cy="91" r="6" fill="#059669"/>
-            <circle cx="200" cy="91" r="6" fill="#7c3aed"/>
-            <circle cx="225" cy="91" r="6" fill="#ff6b00"/>
-          </svg>
-        `,
-        intro: 'E’tibor bering! Hozir sizga juda chiroyli va ibratli fikrni o‘qib beraman!',
-        text: `Maktab kutubxonasida yangi loyiha boshlangan edi. Ba’zi o‘quvchilar o‘z fikrini aytishga tortinardi.
-Ustoz har bir ishtirokchini samimiy qo‘llab-quvvatlab, eng kichik g‘oyani ham qadrladi.
-Natijada hamma dadil gapira boshladi va g‘oyalar bir-birini boyitdi. Chiroyli so‘z — qalblarni bog‘laydigan eng kuchli ko‘prikdir!`,
-        quiz: [
-          {
-            q: 'O‘quvchilar nega dadil gapira boshladilar?',
-            options: [
-              'Ustoz ularni qo‘llab-quvvatlab, g‘oyalarini qadrlagani uchun',
-              'Dars tugagani uchun',
-              'Kitoblar yopilgani uchun'
-            ],
-            answer: 0
-          },
-          {
-            q: 'Matnda chiroyli so‘z nimaga o‘xshatilgan?',
-            options: ['Qalblarni bog‘laydigan ko‘prikka', 'Baland devorga', 'Qog‘oz varaqqa'],
-            answer: 0
-          }
-        ]
-      }
+      // MATEMATIKA (20 dars)
+      { subj: "Matematika", title: "1-dars. Natural sonlar va amallar tartibi", text: "Avval qavs ichidagi amallar, so‘ng ko‘paytirish va bo‘lish, oxirida qo‘shish va ayirish bajariladi." },
+      { subj: "Matematika", title: "2-dars. Bo‘linish belgilari (2, 3, 5, 9)", text: "Raqamlari yig‘indisi 3 ga bo‘linsa son 3 ga, 9 ga bo‘linsa 9 ga qoldiqsiz bo‘linadi." },
+      { subj: "Matematika", title: "3-dars. Tub va murakkab sonlar", text: "Faqat 1 ga va o‘ziga bo‘linuvchi 1 dan katta sonlar tub son deyiladi. Eng kichik tub son — 2." },
+      { subj: "Matematika", title: "4-dars. EKUB va EKUK tushunchasi", text: "EKUB — eng katta umumiy bo‘luvchi, EKUK — eng kichik umumiy karrali sonni topish usulidir." },
+      { subj: "Matematika", title: "5-dars. Oddiy kasrlar bilan amallar", text: "Maxrajlari har xil kasrlarni qo‘shish uchun avval umumiy maxraj topiladi: 1/2 + 1/3 = 5/6." },
+      { subj: "Matematika", title: "6-dars. O‘nli kasrlar", text: "3/4 kasrni o‘nli kasrga aylantirish uchun suratni maxrajga bo‘lamiz: 3 : 4 = 0,75." },
+      { subj: "Matematika", title: "7-dars. Foiz (%) va uni hisoblash", text: "1% sonning yuzdan bir qismidir. 200 ning 25 foizini topish uchun: 200 × 0,25 = 50." },
+      { subj: "Matematika", title: "8-dars. Sonning kvadrati va kubi", text: "Sonni o‘ziga ikki marta ko‘paytirish kvadrat (16² = 256), uch marta ko‘paytirish kub (7³ = 343) beradi." },
+      { subj: "Matematika", title: "9-dars. Kvadrat ildiz", text: "Kvadrati berilgan songa teng bo‘lgan nomanfiy son kvadrat ildiz deyiladi: √196 = 14." },
+      { subj: "Matematika", title: "10-dars. Chiziqli tenglamalar", text: "2x + 7 = 21 tenglamada noma’lum hadni topish uchun: 2x = 14, bundan x = 7 chiqadi." },
+      { subj: "Matematika", title: "11-dars. Burchak turlari", text: "O‘tkir burchak 90° dan kichik, to‘g‘ri burchak 90°, o‘tmas burchak 90° dan katta, yoyiq burchak 180° bo‘ladi." },
+      { subj: "Matematika", title: "12-dars. Uchburchak xossalari", text: "Har qanday uchburchakning ichki burchaklari yig‘indisi doimo 180° ga teng." },
+      { subj: "Matematika", title: "13-dars. Pifagor teoremasi", text: "To‘g‘ri burchakli uchburchakda katetlar kvadratlari yig‘indisi gipotenuza kvadratiga teng: a² + b² = c²." },
+      { subj: "Matematika", title: "14-dars. Kvadrat va to‘g‘ri to‘rtburchak yuzi", text: "Kvadrat yuzi S = a², to‘g‘ri to‘rtburchak yuzi S = a × b formula bilan hisoblanadi." },
+      { subj: "Matematika", title: "15-dars. Perimetrni hisoblash", text: "Perimetr — ko‘pburchak barcha tomonlari uzunliklari yig‘indisi: P = 2 × (a + b)." },
+      { subj: "Matematika", title: "16-dars. Aylana va doira", text: "Diametr ikkita radiusga teng (d = 2r). Doira yuzi S = πr², aylana uzunligi L = 2πr." },
+      { subj: "Matematika", title: "17-dars. Uzunlik va massa birliklari", text: "1 km = 1000 m, 1 m = 100 sm; 1 tonna = 1000 kg, 1 sentner = 100 kg." },
+      { subj: "Matematika", title: "18-dars. Yuza birliklari (Gektar va Ar)", text: "1 ar (sotix) = 100 m², 1 gektar = 10 000 m² ga teng." },
+      { subj: "Matematika", title: "19-dars. Vaqt o‘lchov birliklari", text: "1 sutka = 24 soat, 1 soat = 60 daqiqa, 1 daqiqa = 60 soniya." },
+      { subj: "Matematika", title: "20-dars. Fazoviy jismlar (Kub)", text: "Kubning 6 ta kvadrat yog‘i, 12 ta qirrasi va 8 ta uchi mavjud. Hajmi V = a³." },
+
+      // INGLIZ TILI (20 dars)
+      { subj: "Ingliz tili", title: "1-dars. To be fe’li (am, is, are)", text: "Hozirgi zamonda I am, He/She/It is, You/We/They are shakllari ishlatiladi." },
+      { subj: "Ingliz tili", title: "2-dars. Present Simple zamoni", text: "Doimiy takrorlanadigan harakatlar uchun ishlatiladi. He/She/It bilan fe’lga -s/-es qo‘shiladi: She goes." },
+      { subj: "Ingliz tili", title: "3-dars. Present Continuous zamoni", text: "Ayni nutq paytida davom etayotgan ish-harakat: am/is/are + V-ing (They are playing)." },
+      { subj: "Ingliz tili", title: "4-dars. Past Simple (To‘g‘ri va noto‘g‘ri fe’llar)", text: "O‘tgan zamonda tugallangan ish-harakat: go → went, write → wrote, see → saw, take → took." },
+      { subj: "Ingliz tili", title: "5-dars. Future Simple (Will)", text: "Kelasi zamondagi rejalar va taxminlar uchun will + fe’lning asosiy shakli qo‘llanadi." },
+      { subj: "Ingliz tili", title: "6-dars. Ko‘plik otlar (Irregular Plurals)", text: "Ayrim otlar ko‘plikda o‘zakdan o‘zgaradi: child → children, tooth → teeth, foot → feet, mouse → mice." },
+      { subj: "Ingliz tili", title: "7-dars. Artikllar (a, an, the)", text: "Noaniq birlik otlar oldidan a/an, aniq yoki dunyoda yagona narsalar oldidan the ishlatiladi." },
+      { subj: "Ingliz tili", title: "8-dars. Sifat darajalari (Comparative & Superlative)", text: "Qiyosiy darajada -er / more, orttirma darajada the -est / the most qo‘llanadi: good — better — best." },
+      { subj: "Ingliz tili", title: "9-dars. Vaqt predloglari (in, on, at)", text: "Soatlar bilan at (at 7 o'clock), hafta kunlari bilan on (on Monday), oylar va yillar bilan in ishlatiladi." },
+      { subj: "Ingliz tili", title: "10-dars. Much va Many farqi", text: "Sanaladigan ko‘plik otlar bilan many (many books), sanalmaydigan otlar bilan much (much water) qo‘llanadi." },
+      { subj: "Ingliz tili", title: "11-dars. There is / There are konstruksiyasi", text: "Biror joyda narsa borligini bildirish uchun birlikda There is, ko‘plikda There are ishlatiladi." },
+      { subj: "Ingliz tili", title: "12-dars. Modal fe’llar (Can, Must, Should)", text: "Can — qobiliyatni (She can speak English), must — majburiyatni, should — maslahatni bildiradi." },
+      { subj: "Ingliz tili", title: "13-dars. Egalik olmoshlari (My vs Mine)", text: "Otdan oldin my, your, his; otdan keyin mustaqil holda mine, yours, his ishlatiladi: It is mine." },
+      { subj: "Ingliz tili", title: "14-dars. Present Perfect va Since / For", text: "Aniq boshlanish nuqtasi bilan since (since 2018), vaqt davomiyligi bilan for (for 5 years) qo‘llanadi." },
+      { subj: "Ingliz tili", title: "15-dars. Kundalik muhim fe’llar", text: "Improve (yaxshilamoq), translate (tarjima qilmoq), achieve (erishmoq), solve (hal qilmoq)." },
+      { subj: "Ingliz tili", title: "16-dars. Muhim sifatlar va antonimlar", text: "Fast — slow, expensive — cheap, difficult — easy, dangerous — safe, polite — rude." },
+      { subj: "Ingliz tili", title: "17-dars. Ta’lim va ilm-fanga oid so‘zlar", text: "Knowledge (bilim), library (kutubxona), solution (yechim), purpose (maqsad), research (tadqiqot)." },
+      { subj: "Ingliz tili", title: "18-dars. Tabiat va jamiyat lug‘ati", text: "Environment (atrof-muhit), ancient (qadimiy), journey (sayohat), victory (g‘alaba)." },
+      { subj: "Ingliz tili", title: "19-dars. Chastota ravishlari (Adverbs of Frequency)", text: "Always (har doim), usually (odatda), often (tez-tez), sometimes (ba’zan), never (hech qachon)." },
+      { subj: "Ingliz tili", title: "20-dars. So‘roq so‘zlar (Wh- questions)", text: "Who (kim), What (nima), Where (qayerda), When (qachon), Why (nima uchun), How (qanday)." },
+
+      // BIOLOGIYA (20 dars)
+      { subj: "Biologiya", title: "1-dars. Hujayra — hayotning asosi", text: "Barcha tirik organizmlar hujayradan tuzilgan. Hujayrani 1665-yilda Robert Guk kashf etgan." },
+      { subj: "Biologiya", title: "2-dars. Hujayra organoidlari", text: "Mitoxondriya energiya (ATF) ishlab chiqaradi, ribosoma esa oqsil sintezini amalga oshiradi." },
+      { subj: "Biologiya", title: "3-dars. O‘simlik va hayvon hujayrasi farqi", text: "O‘simlik hujayrasida sellyuloza qobiq, xloroplast va yirik markaziy vakuola mavjud." },
+      { subj: "Biologiya", title: "4-dars. Prokariot va Eukariot organizmlar", text: "Bakteriyalarda shakllangan yadro yo‘q (prokariot), o‘simlik va hayvonlarda yadro bor (eukariot)." },
+      { subj: "Biologiya", title: "5-dars. Fotosintez jarayoni", text: "Yashil barglardagi xloroplastlarda quyosh nuri yordamida organik modda hosil bo‘lib, kislorod ajraladi." },
+      { subj: "Biologiya", title: "6-dars. O‘simlik organlari", text: "Vegetativ organlar — ildiz, poya, barg; generativ (ko‘payish) organlar — gul, meva va urug‘." },
+      { subj: "Biologiya", title: "7-dars. Oqsil, yog‘ va uglevodlar", text: "Oqsillar aminokislotalardan tuzilgan bo‘lib, organizmning asosiy qurilish materiali hisoblanadi." },
+      { subj: "Biologiya", title: "8-dars. DNK va irsiyat asoslari", text: "DNK qo‘sh spiral shaklida bo‘lib, irsiy axborotni saqlaydi. Odamda 23 juft (46 ta) xromosoma bor." },
+      { subj: "Biologiya", title: "9-dars. Tayanch-harakat tizimi", text: "Odam skeleti taxminan 206 ta suyakdan iborat. Suyaklarning harakatchan birikishi bo‘g‘im deyiladi." },
+      { subj: "Biologiya", title: "10-dars. Qon tarkibi va vazifalari", text: "Eritrotsitlar kislorod tashiydi, leykotsitlar mikroblardan himoya qiladi, trombotsitlar qon ivishini ta’minlaydi." },
+      { subj: "Biologiya", title: "11-dars. Yurak va qon tomirlari", text: "Odam yuragi 4 kamerali. Arteriyalar qonni yurakdan olib ketadi, venalar yurakka qaytaradi." },
+      { subj: "Biologiya", title: "12-dars. Nafas olish tizimi", text: "O‘pka alveolalarida qon kislorod bilan boyib, karbonat angidridni tashqariga chiqaradi." },
+      { subj: "Biologiya", title: "13-dars. Ovqat hazm qilish va jigar", text: "Jigar organizmdagi eng katta bez bo‘lib, o‘t (safro) ishlab chiqaradi va moddalarni zararsizlantiradi." },
+      { subj: "Biologiya", title: "14-dars. Ayirish tizimi", text: "Buyraklar qonni zararli moddalardan filtrlab, siydik hosil qiluvchi asosiy juft organdir." },
+      { subj: "Biologiya", title: "15-dars. Nerv tizimi va miyacha", text: "Miyacha harakatlar aniqligi va tana muvozanatini boshqaradi. Refleks — organizmning javob reaksiyasi." },
+      { subj: "Biologiya", title: "16-dars. Sezgi organlari (Ko‘z va Quloq)", text: "Ko‘zning to‘r pardasi yorug‘likni qabul qiladi, ichki quloq esa eshitish va muvozanatni ta’minlaydi." },
+      { subj: "Biologiya", title: "17-dars. Vitaminlar ahamiyati", text: "Vitamin D quyosh nuri ta’sirida terida hosil bo‘ladi, Vitamin C yetishmasa singa kasalligi kelib chiqadi." },
+      { subj: "Biologiya", title: "18-dars. Bo‘g‘imoyoqlilar (Hasharot va O‘rgimchaklar)", text: "Hasharotlarda 6 ta (3 juft), o‘rgimchaksimonlarda 8 ta (4 juft) yurish oyog‘i bo‘ladi." },
+      { subj: "Biologiya", title: "19-dars. Umurtqali hayvonlar sinflari", text: "Baliqlar jabra bilan nafas oladi, qushlar va sutemizuvchilar doimiy issiq qonli hayvonlardir." },
+      { subj: "Biologiya", title: "20-dars. Ekologiya va tabiat muhofazasi", text: "Ekologiya tirik organizmlarning o‘zaro va tashqi muhit bilan munosabatlarini o‘rganuvchi fandir." },
+
+      // INFORMATIKA (20 dars)
+      { subj: "Informatika", title: "1-dars. Axborot o‘lchov birliklari", text: "1 bayt = 8 bit, 1 KB = 1024 bayt, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB." },
+      { subj: "Informatika", title: "2-dars. Kompyuterning asosiy qurilmalari", text: "Protsessor (CPU) hisoblash markazi, RAM tezkor xotira, SSD/HDD esa doimiy ma’lumot saqlovchi qurilma." },
+      { subj: "Informatika", title: "3-dars. Kiritish va chiqarish qurilmalari", text: "Klaviatura, sichqoncha, mikrofon — kiritish; monitor, printer, kalonka — chiqarish qurilmalaridir." },
+      { subj: "Informatika", title: "4-dars. Ikkilik sanoq tizimi", text: "Kompyuter barcha ma’lumotlarni 0 va 1 raqamlari orqali qayta ishlaydi: 5 = 101, 8 = 1000." },
+      { subj: "Informatika", title: "5-dars. Operatsion tizimlar", text: "Windows, Linux, macOS, Android va iOS kompyuter hamda telefon resurslarini boshqaruvchi tizimlardir." },
+      { subj: "Informatika", title: "6-dars. Klaviatura tezkor tugmalari", text: "Ctrl+C (nusxalash), Ctrl+V (joylashtirish), Ctrl+X (kesish), Ctrl+Z (bekor qilish), Ctrl+S (saqlash)." },
+      { subj: "Informatika", title: "7-dars. Fayl turlari va kengaytmalari", text: ".html (veb-sahifa), .jpg/.png (rasm), .mp3 (audio), .docx (matn), .xlsx (jadval)." },
+      { subj: "Informatika", title: "8-dars. Algoritm va uning turlari", text: "Algoritm — qo‘yilgan masalani yechish uchun bajariladigan aniq buyruqlar ketma-ketligi." },
+      { subj: "Informatika", title: "9-dars. HTML asoslari", text: "HTML veb-sahifaning tuzilishini yaratadi: <h1> sarlavha, <p> paragraf, <a> havola, <img> rasm tegi." },
+      { subj: "Informatika", title: "10-dars. CSS bilan veb-dizayn", text: "CSS (Cascading Style Sheets) veb-sahifa ranglari, shriftlari va joylashuvini bezash uchun ishlatiladi." },
+      { subj: "Informatika", title: "11-dars. JavaScript dasturlash tili", text: "JavaScript veb-sahifalarga jonlilik, tugmalar bosilganda ishlash va mantiqiy amallarni qo‘shadi." },
+      { subj: "Informatika", title: "12-dars. Python dasturlash tili", text: "Python sodda sintaksisga ega bo‘lib, sun’iy intellekt va ma’lumotlar tahlilida keng qo‘llanadi." },
+      { subj: "Informatika", title: "13-dars. Ma’lumotlar bazasi va SQL", text: "SQL tili katta hajmdagi ma’lumotlar bazalaridan axborot qidirish va boshqarish uchun xizmat qiladi." },
+      { subj: "Informatika", title: "14-dars. Internet va IP-manzil", text: "URL — sayt manzili, IP-manzil esa tarmoqqa ulangan har bir qurilmaning noyob raqamli identifikatori." },
+      { subj: "Informatika", title: "15-dars. Brauzer va qidiruv tizimlari", text: "Chrome, Edge, Safari — veb-brauzerlar; Google esa eng mashhur axborot qidiruv tizimidir." },
+      { subj: "Informatika", title: "16-dars. Ofis dasturlari paketi", text: "Word matn yozish, Excel jadvallar va formulalar bilan ishlash, PowerPoint taqdimot yaratish uchun kerak." },
+      { subj: "Informatika", title: "17-dars. Bulutli xotira (Cloud Storage)", text: "Google Drive va iCloud fayllarni internetda xavfsiz saqlash va istalgan qurilmadan ochish imkonini beradi." },
+      { subj: "Informatika", title: "18-dars. Axborot xavfsizligi va antivirus", text: "Kuchli parol harflar, raqamlar va belgilardan tuziladi. Antivirus kompyuterni zararli kodlardan himoyalaydi." },
+      { subj: "Informatika", title: "19-dars. GitHub va dasturiy hamkorlik", text: "GitHub dasturchilarga kodlarni saqlash, versiyalarni kuzatish va saytlarni bepul joylash imkonini beradi." },
+      { subj: "Informatika", title: "20-dars. Sun’iy intellekt (AI) asoslari", text: "Sun’iy intellekt kompyuter tizimlariga matn, tasvir va ma’lumotlarni tahlil qilib qaror qabul qilishni o‘rgatadi." }
     ];
 
-    let currentBook = books[0];
-    let voices = [];
+    // ==================== 250 TA SAVOL (HAR FANDAN 50 TA) ====================
+    const quizData = [
+      // ONA TILI (50 ta)
+      { subj: "Ona tili", q: "O‘zbek tilida nechta unli tovush bor?", opts: ["5 ta", "6 ta", "8 ta", "10 ta"], ans: 1 },
+      { subj: "Ona tili", q: "Qaysi qatorda qo‘shma ot berilgan?", opts: ["Gulzor", "Oshqozon", "Kitobxon", "Do‘stlik"], ans: 1 },
+      { subj: "Ona tili", q: "'Chiroyli' so‘zining ma’nodoshi (sinonimi) qaysi?", opts: ["Go‘zal", "Katta", "Tez", "Baland"], ans: 0 },
+      { subj: "Ona tili", q: "Harakat va holatni bildiruvchi so‘z turkumi qaysi?", opts: ["Ot", "Sifat", "Fe’l", "Son"], ans: 2 },
+      { subj: "Ona tili", q: "Qaysi so‘z imlo jihatdan to‘g‘ri yozilgan?", opts: ["Mashxur", "Mashhur", "Mashur", "Mahshur"], ans: 1 },
+      { subj: "Ona tili", q: "Gapning bosh bo‘laklari qaysilar?", opts: ["Ega va kesim", "Aniqlovchi va hol", "To‘ldiruvchi va ega", "Undalma va kesim"], ans: 0 },
+      { subj: "Ona tili", q: "'Oq' so‘zining zid ma’nosi (antonimi) qaysi?", opts: ["Sariq", "Qora", "Ko‘k", "Yashil"], ans: 1 },
+      { subj: "Ona tili", q: "O‘zbek alifbosida nechta harf bor?", opts: ["26 ta", "28 ta", "29 ta", "31 ta"], ans: 2 },
+      { subj: "Ona tili", q: "Qaysi qo‘shimcha ko‘plik ma’nosini bildiradi?", opts: ["-lar", "-chi", "-zor", "-lik"], ans: 0 },
+      { subj: "Ona tili", q: "'Boshiga ko‘tarmoq' iborasining ma’nosi nima?", opts: ["Juda e’zozlamoq", "Jahl qilmoq", "Uzoqqa ketmoq", "Tez yugurmoq"], ans: 0 },
+      { subj: "Ona tili", q: "Shaxs va narsaning belgisini bildiruvchi so‘z turkumi qaysi?", opts: ["Sifat", "Ot", "Olmosh", "Ravish"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi qatorda juft ot berilgan?", opts: ["Ota-ona", "Bola-chaqa", "Temiryo‘l", "To‘qsonbosti"], ans: 0 },
+      { subj: "Ona tili", q: "Kelishik qo‘shimchalari nechta?", opts: ["4 ta", "5 ta", "6 ta", "7 ta"], ans: 2 },
+      { subj: "Ona tili", q: "Qaratqich kelishigi qo‘shimchasi qaysi?", opts: ["-ni", "-ning", "-ga", "-dan"], ans: 1 },
+      { subj: "Ona tili", q: "Tushum kelishigi qo‘shimchasi qaysi?", opts: ["-ni", "-ning", "-da", "-ga"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘zda tutuq belgisi (') to‘g‘ri qo‘llangan?", opts: ["Ma'no", "Kito'b", "Makta'b", "Qala'm"], ans: 0 },
+      { subj: "Ona tili", q: "So‘zning tub ma’nodan tashqari ko‘chma ma’noda qo‘llanishi qaysi uslubga xos?", opts: ["Badiiy uslub", "Rasmiy uslub", "Ilmiy uslub", "So‘zlashuv uslubi"], ans: 0 },
+      { subj: "Ona tili", q: "Ot, sifat, son o‘rnida almashinib keluvchi so‘z turkumi nima?", opts: ["Olmosh", "Fe’l", "Bog‘lovchi", "Yuklama"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi qatorda tartib son berilgan?", opts: ["Beshinchi", "Beshta", "Beshala", "Beshtacha"], ans: 0 },
+      { subj: "Ona tili", q: "'Mehnatsevar' so‘zi qaysi so‘z turkumiga kiradi?", opts: ["Sifat", "Ot", "Ravish", "Fe’l"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["Hursand", "Xursand", "Hursant", "Xursant"], ans: 1 },
+      { subj: "Ona tili", q: "Gap oxirida his-hayajonni bildirish uchun qaysi tinish belgisi qo‘yiladi?", opts: ["Undov belgisi (!)", "So‘roq belgisi (?)", "Vergul (,)", "Nuqtali vergul (;)"], ans: 0 },
+      { subj: "Ona tili", q: "Kishilik olmoshlari qaysi qatorda berilgan?", opts: ["Men, sen, u", "Kim, nima, qayer", "Bu, shu, o‘sha", "Hamma, barcha, har"], ans: 0 },
+      { subj: "Ona tili", q: "'Ko‘zi ochiq' iborasining ma’nosi nima?", opts: ["Ziyrak, bilimli", "Uyqusiz", "Ko‘r", "Shoshqaloq"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘z yasama ot hisoblanadi?", opts: ["Ishchi", "Daryo", "Tog‘", "Osmon"], ans: 0 },
+      { subj: "Ona tili", q: "Shakl va talaffuzi bir xil, ma’nosi har xil so‘zlar nima deyiladi?", opts: ["Omonim", "Sinonim", "Antonim", "Paronim"], ans: 0 },
+      { subj: "Ona tili", q: "Talaffuzi o‘xshash, lekin yozilishi va ma’nosi farqli so‘zlar nima deyiladi?", opts: ["Paronim", "Omonim", "Sinonim", "Ibora"], ans: 0 },
+      { subj: "Ona tili", q: "'Yozmoq' fe’lining bo‘lishsiz shakli qaysi?", opts: ["Yozmadi", "Yozdi", "Yozar", "Yozmoqda"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi qatorda ravish berilgan?", opts: ["Tez", "Kitob", "O‘qidi", "Sakkiz"], ans: 0 },
+      { subj: "Ona tili", q: "Atoqli otlar qanday harf bilan boshlanadi?", opts: ["Bosh harf bilan", "Kichik harf bilan", "Faqat qavs ichida", "Qo‘shtirnoqsiz"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘z xato yozilgan?", opts: ["Maktab", "Daftar", "Xarorat", "Qalam"], ans: 2 },
+      { subj: "Ona tili", q: "Harakatning bajarilish o‘rnini bildiruvchi gap bo‘lagi qaysi?", opts: ["O‘rin holi", "Ega", "Kesim", "Qaratqich aniqlovchi"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi bog‘lovchi zidlov munosabatini bildiradi?", opts: ["Lekin", "Va", "Ham", "Bilan"], ans: 0 },
+      { subj: "Ona tili", q: "'Alisher Navoiy' birikmasi qanday ot?", opts: ["Atoqli ot", "Turdosh ot", "Mavhum ot", "Jamlovchi ot"], ans: 0 },
+      { subj: "Ona tili", q: "O‘zbek adabiy tilining asoschisi kim?", opts: ["Alisher Navoiy", "Zahiriddin Muhammad Bobur", "Lutfiy", "Abdulla Qodiriy"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘zda 'ng' tovushi bitta tovushni bildiradi?", opts: ["Tong", "Menga", "Senga", "Keng"], ans: 0 },
+      { subj: "Ona tili", q: "Undalma gapning qaysi qismida kelishi mumkin?", opts: ["Boshida, o‘rtasida va oxirida", "Faqat boshida", "Faqat oxirida", "Faqat o‘rtasida"], ans: 0 },
+      { subj: "Ona tili", q: "'Kamtar' so‘zining zid ma’nosi qaysi?", opts: ["Manman", "Odobli", "Aqlli", "Sokin"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi qatorda mavhum ot berilgan?", opts: ["Baxt", "Olma", "Stol", "Daraxt"], ans: 0 },
+      { subj: "Ona tili", q: "So‘z tarkibidagi eng kichik ma’noli qism nima?", opts: ["Asos va qo‘shimcha", "Faqat tovush", "Faqat bo‘g‘in", "Faqat urg‘u"], ans: 0 },
+      { subj: "Ona tili", q: "O‘zbek tilida urg‘u ko‘pincha so‘zning qaysi bo‘g‘iniga tushadi?", opts: ["Oxirgi bo‘g‘iniga", "Birinchi bo‘g‘iniga", "O‘rta bo‘g‘iniga", "Urg‘u bo‘lmaydi"], ans: 0 },
+      { subj: "Ona tili", q: "'Til — dil kaliti' iborasi nima hisoblanadi?", opts: ["Maqol", "Topishmoq", "Tez aytish", "Ertak"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["Sayohat", "Sayoxat", "Sayohatt", "Sayohad"], ans: 0 },
+      { subj: "Ona tili", q: "So‘roq olmoshlari qaysi qatorda berilgan?", opts: ["Kim, nima, qanday", "Men, biz, ular", "Shu, o‘sha, ana", "O‘zim, o‘zing, o‘zi"], ans: 0 },
+      { subj: "Ona tili", q: "Fe’lning nechta zamoni bor?", opts: ["3 ta", "2 ta", "4 ta", "5 ta"], ans: 0 },
+      { subj: "Ona tili", q: "'Oqib keldi' so‘zida 'oqib' qaysi fe’l shakli?", opts: ["Ravishdosh", "Sifatdosh", "Harakat nomi", "Buyruq mayli"], ans: 0 },
+      { subj: "Ona tili", q: "Qaysi tinish belgisi sanash ohangida uyushiq bo‘laklar orasiga qo‘yiladi?", opts: ["Vergul (,)", "So‘roq (?)", "Undov (!)", "Chiziqcha (-)"], ans: 0 },
+      { subj: "Ona tili", q: "Rasmiy hujjatlar qaysi uslubda yoziladi?", opts: ["Rasmiy-idoraviy uslub", "Badiiy uslub", "So‘zlashuv uslubi", "Publitsistik uslub"], ans: 0 },
+      { subj: "Ona tili", q: "'Dono' so‘zining sinonimi qaysi?", opts: ["Aqlli", "Qo‘rqoq", "Dangasa", "Kuchsiz"], ans: 0 },
+      { subj: "Ona tili", q: "O‘zbek tiliga davlat tili maqomi qachon berilgan?", opts: ["1989-yil 21-oktabr", "1991-yil 1-sentabr", "1992-yil 8-dekabr", "1990-yil 20-iyun"], ans: 0 },
 
-    const booksGrid = document.getElementById('books-grid');
-    const readerTitle = document.getElementById('reader-title');
-    const readerContent = document.getElementById('reader-content');
-    const activeBadge = document.getElementById('active-badge');
-    const voiceSelect = document.getElementById('voice-select');
-    const rateRange = document.getElementById('rate-range');
-    const rateValue = document.getElementById('rate-value');
-    const voiceStatus = document.getElementById('voice-status');
-    const quizPanel = document.getElementById('quiz-panel');
-    const readerPanel = document.getElementById('reader-panel');
-    const quizBody = document.getElementById('quiz-body');
-    const quizTitle = document.getElementById('quiz-title');
+      // MATEMATIKA (50 ta)
+      { subj: "Matematika", q: "24 × 5 nechaga teng?", opts: ["110", "120", "125", "140"], ans: 1 },
+      { subj: "Matematika", q: "144 ni 12 ga bo‘lsak necha chiqadi?", opts: ["10", "11", "12", "14"], ans: 2 },
+      { subj: "Matematika", q: "Kvadratning tomoni 8 sm bo‘lsa, yuzi necha sm²?", opts: ["16 sm²", "32 sm²", "64 sm²", "48 sm²"], ans: 2 },
+      { subj: "Matematika", q: "480 + 325 yig‘indini toping.", opts: ["795", "805", "815", "705"], ans: 1 },
+      { subj: "Matematika", q: "16 ning kvadrati nechaga teng?", opts: ["196", "225", "256", "289"], ans: 2 },
+      { subj: "Matematika", q: "Uchburchakning ichki burchaklari yig‘indisi necha gradus?", opts: ["90°", "180°", "270°", "360°"], ans: 1 },
+      { subj: "Matematika", q: "3/4 kasrni o‘nli kasr ko‘rinishida yozing.", opts: ["0,25", "0,5", "0,75", "0,8"], ans: 2 },
+      { subj: "Matematika", q: "Eng kichik tub son qaysi?", opts: ["0", "1", "2", "3"], ans: 2 },
+      { subj: "Matematika", q: "5x = 45 tenglamaning ildizi nechaga teng?", opts: ["7", "8", "9", "10"], ans: 2 },
+      { subj: "Matematika", q: "To‘g‘ri burchak necha gradusga teng?", opts: ["45°", "60°", "90°", "180°"], ans: 2 },
+      { subj: "Matematika", q: "125 × 8 ko‘paytmani hisoblang.", opts: ["800", "900", "1000", "1200"], ans: 2 },
+      { subj: "Matematika", q: "200 sonining 25 foizi nechaga teng?", opts: ["25", "40", "50", "75"], ans: 2 },
+      { subj: "Matematika", q: "7³ (7 ning kubi) nechaga teng?", opts: ["49", "243", "343", "512"], ans: 2 },
+      { subj: "Matematika", q: "Tomonlari 6 sm va 9 sm bo‘lgan to‘g‘ri to‘rtburchakning perimetri qancha?", opts: ["15 sm", "30 sm", "54 sm", "24 sm"], ans: 1 },
+      { subj: "Matematika", q: "√196 nechaga teng?", opts: ["12", "13", "14", "16"], ans: 2 },
+      { subj: "Matematika", q: "1 kilometrda necha metr bor?", opts: ["100 m", "500 m", "1000 m", "10000 m"], ans: 2 },
+      { subj: "Matematika", q: "3 soat 20 daqiqa necha daqiqaga teng?", opts: ["180", "200", "220", "320"], ans: 1 },
+      { subj: "Matematika", q: "18 va 24 sonlarining EKUBi nechaga teng?", opts: ["3", "6", "8", "12"], ans: 1 },
+      { subj: "Matematika", q: "12 va 18 sonlarining EKUKi nechaga teng?", opts: ["24", "36", "48", "72"], ans: 1 },
+      { subj: "Matematika", q: "Doira yuzini hisoblash formulasi qaysi?", opts: ["πr²", "2πr", "a²", "a×b"], ans: 0 },
+      { subj: "Matematika", q: "999 + 111 yig‘indini toping.", opts: ["1100", "1110", "1010", "1210"], ans: 1 },
+      { subj: "Matematika", q: "15% ni oddiy kasr ko‘rinishida yozing.", opts: ["3/20", "1/15", "3/10", "1/5"], ans: 0 },
+      { subj: "Matematika", q: "2x + 7 = 21 bo‘lsa, x nechaga teng?", opts: ["6", "7", "8", "14"], ans: 1 },
+      { subj: "Matematika", q: "Aylananing diametri 14 sm bo‘lsa, radiusi necha sm?", opts: ["7 sm", "14 sm", "28 sm", "21 sm"], ans: 0 },
+      { subj: "Matematika", q: "0,4 × 0,5 ko‘paytmani hisoblang.", opts: ["0,2", "0,02", "2,0", "0,9"], ans: 0 },
+      { subj: "Matematika", q: "1000 - 468 ayirmani toping.", opts: ["532", "542", "632", "522"], ans: 0 },
+      { subj: "Matematika", q: "11 ning kvadrati nechaga teng?", opts: ["111", "121", "131", "141"], ans: 1 },
+      { subj: "Matematika", q: "Yoyiq burchak necha gradus?", opts: ["90°", "120°", "180°", "360°"], ans: 2 },
+      { subj: "Matematika", q: "450 ni 15 ga bo‘ling.", opts: ["25", "30", "35", "40"], ans: 1 },
+      { subj: "Matematika", q: "Kubning nechta yog‘i (tomoni) bor?", opts: ["4 ta", "6 ta", "8 ta", "12 ta"], ans: 1 },
+      { subj: "Matematika", q: "2⁵ (2 ning 5-darajasi) nechaga teng?", opts: ["16", "25", "32", "64"], ans: 2 },
+      { subj: "Matematika", q: "Bir sutkada necha soat bor?", opts: ["12", "24", "36", "48"], ans: 1 },
+      { subj: "Matematika", q: "80 sonining 10 foizi nechaga teng?", opts: ["4", "8", "10", "16"], ans: 1 },
+      { subj: "Matematika", q: "36 × 4 nechaga teng?", opts: ["124", "134", "144", "154"], ans: 2 },
+      { subj: "Matematika", q: "Qaysi son 9 ga qoldiqsiz bo‘linadi?", opts: ["124", "234", "341", "412"], ans: 1 },
+      { subj: "Matematika", q: "1 gektar necha kvadrat metrga teng?", opts: ["100 m²", "1000 m²", "10000 m²", "100000 m²"], ans: 2 },
+      { subj: "Matematika", q: "To‘g‘ri burchakli uchburchakning gipotenuzasi 5 sm, bir kateti 3 sm bo‘lsa, ikkinchi kateti necha sm?", opts: ["2 sm", "4 sm", "6 sm", "8 sm"], ans: 1 },
+      { subj: "Matematika", q: "17 × 6 ko‘paytmani toping.", opts: ["92", "102", "112", "122"], ans: 1 },
+      { subj: "Matematika", q: "720 : 80 nechaga teng?", opts: ["7", "8", "9", "10"], ans: 2 },
+      { subj: "Matematika", q: "1/2 + 1/3 yig‘indini toping.", opts: ["2/5", "5/6", "1/6", "2/6"], ans: 1 },
+      { subj: "Matematika", q: "13 ning kvadrati nechaga teng?", opts: ["149", "159", "169", "179"], ans: 2 },
+      { subj: "Matematika", q: "2,5 + 3,75 yig‘indini hisoblang.", opts: ["5,25", "6,25", "6,5", "5,75"], ans: 1 },
+      { subj: "Matematika", q: "64 ning kub ildizi nechaga teng?", opts: ["2", "4", "8", "16"], ans: 1 },
+      { subj: "Matematika", q: "400 ning 75 foizi nechaga teng?", opts: ["250", "300", "325", "350"], ans: 1 },
+      { subj: "Matematika", q: "3x - 5 = 16 tenglamani yeching.", opts: ["5", "6", "7", "8"], ans: 2 },
+      { subj: "Matematika", q: "Perimetri 36 sm bo‘lgan teng tomonli uchburchakning bir tomoni necha sm?", opts: ["9 sm", "12 sm", "18 sm", "6 sm"], ans: 1 },
+      { subj: "Matematika", q: "19 × 5 nechaga teng?", opts: ["85", "90", "95", "105"], ans: 2 },
+      { subj: "Matematika", q: "1 tonna necha kilogrammga teng?", opts: ["100 kg", "500 kg", "1000 kg", "10000 kg"], ans: 2 },
+      { subj: "Matematika", q: "288 : 12 nechaga teng?", opts: ["22", "24", "26", "28"], ans: 1 },
+      { subj: "Matematika", q: "π (Pi) sonining taxminiy qiymati nechaga teng?", opts: ["2,14", "3,14", "3,41", "4,13"], ans: 1 },
 
-    function populateVoices() {
-      if (!('speechSynthesis' in window)) return;
-      voices = window.speechSynthesis.getVoices();
-      voiceSelect.innerHTML = '';
+      // INGLIZ TILI (50 ta)
+      { subj: "Ingliz tili", q: "'Knowledge' so‘zining o‘zbekcha ma’nosi nima?", opts: ["Bilim", "Sayohat", "Tajriba", "Umid"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Child' so‘zining ko‘plik shakli qaysi?", opts: ["Childs", "Children", "Childes", "Childrens"], ans: 1 },
+      { subj: "Ingliz tili", q: "She ___ to school every day.", opts: ["go", "goes", "going", "gone"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Challenge' so‘zining ma’nosi nima?", opts: ["Sinov / Chorlov", "Yutuq", "Kitob", "Qoida"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Fast' so‘zining zid ma’nosi qaysi?", opts: ["Quick", "Slow", "High", "Bright"], ans: 1 },
+      { subj: "Ingliz tili", q: "They ___ playing football now.", opts: ["is", "am", "are", "be"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Library' so‘zining tarjimasi nima?", opts: ["Kutubxona", "Dorixona", "Shifoxona", "Do‘kon"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Good' sifatining qiyosiy darajasi (comparative) qaysi?", opts: ["Gooder", "Better", "Best", "More good"], ans: 1 },
+      { subj: "Ingliz tili", q: "I ___ born in 2012.", opts: ["am", "is", "was", "were"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Environment' so‘zi nimani anglatadi?", opts: ["Atrof-muhit", "Hukumat", "Sanoat", "Madaniyat"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Tooth' so‘zining ko‘plik shakli qaysi?", opts: ["Tooths", "Teeth", "Teeths", "Toothes"], ans: 1 },
+      { subj: "Ingliz tili", q: "He ___ his homework yesterday.", opts: ["do", "does", "did", "done"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Always' so‘zining tarjimasi nima?", opts: ["Har doim", "Hech qachon", "Ba’zan", "Kecha"], ans: 0 },
+      { subj: "Ingliz tili", q: "Which one is a fruit?", opts: ["Carrot", "Apple", "Potato", "Onion"], ans: 1 },
+      { subj: "Ingliz tili", q: "We have English lessons ___ Monday.", opts: ["in", "on", "at", "to"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Expensive' so‘zining antonimi qaysi?", opts: ["Cheap", "Rich", "Heavy", "Large"], ans: 0 },
+      { subj: "Ingliz tili", q: "She is ___ tallest girl in our class.", opts: ["a", "an", "the", "-"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Improve' fe’lining ma’nosi nima?", opts: ["Yaxshilamoq", "Buzmoq", "Unutmoq", "Yopmoq"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Mouse' so‘zining ko‘plik shakli qaysi?", opts: ["Mouses", "Mice", "Mices", "Mouse"], ans: 1 },
+      { subj: "Ingliz tili", q: "How ___ books do you have?", opts: ["much", "many", "any", "little"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Achievement' so‘zining ma’nosi nima?", opts: ["Yutuq / Muvaffaqiyat", "Xato", "Savol", "Ro‘yxat"], ans: 0 },
+      { subj: "Ingliz tili", q: "Look! It ___ raining outside.", opts: ["am", "is", "are", "were"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Write' fe’lining o‘tgan zamon (Past Simple) shakli qaysi?", opts: ["Writed", "Wrote", "Written", "Writing"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Honest' so‘zining tarjimasi nima?", opts: ["Halol / Rostgo‘y", "Qo‘pol", "Band", "Erkin"], ans: 0 },
+      { subj: "Ingliz tili", q: "My father works ___ a hospital.", opts: ["on", "in", "under", "between"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Difficult' so‘zining antonimi qaysi?", opts: ["Hard", "Easy", "Dark", "Cold"], ans: 1 },
+      { subj: "Ingliz tili", q: "There ___ a computer on the desk.", opts: ["is", "are", "am", "be"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Translate' so‘zi nimani bildiradi?", opts: ["Tarjima qilmoq", "Chizmoq", "Sanamoq", "Tinglamoq"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Foot' so‘zining ko‘plik shakli qaysi?", opts: ["Foots", "Feet", "Feets", "Footes"], ans: 1 },
+      { subj: "Ingliz tili", q: "I usually wake up ___ 7 o'clock.", opts: ["in", "on", "at", "by"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Responsible' so‘zining ma’nosi nima?", opts: ["Mas’uliyatli", "E’tiborsiz", "Shoshqaloq", "Kuchsiz"], ans: 0 },
+      { subj: "Ingliz tili", q: "'See' fe’lining Past Simple shakli qaysi?", opts: ["Seed", "Saw", "Seen", "Seeing"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Journey' so‘zining tarjimasi nima?", opts: ["Sayohat / Safar", "Jurnal", "Uchrashuv", "Bayram"], ans: 0 },
+      { subj: "Ingliz tili", q: "She can ___ English very well.", opts: ["speaks", "speaking", "speak", "spoke"], ans: 2 },
+      { subj: "Ingliz tili", q: "'Dangerous' so‘zining antonimi qaysi?", opts: ["Safe", "Strong", "Wide", "Loud"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Person' so‘zining ko‘plik shakli qaysi?", opts: ["Persons", "People", "Peoples", "Persones"], ans: 1 },
+      { subj: "Ingliz tili", q: "We ___ visit Samarkand next week.", opts: ["will", "did", "was", "have"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Purpose' so‘zining ma’nosi nima?", opts: ["Maqsad", "Sabab", "Natija", "Fikr"], ans: 0 },
+      { subj: "Ingliz tili", q: "An elephant is ___ than a dog.", opts: ["big", "bigger", "biggest", "more big"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Ancient' so‘zining ma’nosi nima?", opts: ["Qadimiy", "Zamonaviy", "Kelajak", "Tezkor"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Go' fe’lining Past Simple shakli qaysi?", opts: ["Goed", "Went", "Gone", "Going"], ans: 1 },
+      { subj: "Ingliz tili", q: "How ___ water do you drink a day?", opts: ["many", "much", "few", "several"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Necessary' so‘zining tarjimasi nima?", opts: ["Zarur / Kerakli", "Ortiqcha", "Oddiy", "Qisqa"], ans: 0 },
+      { subj: "Ingliz tili", q: "This book belongs to me. It is ___.", opts: ["my", "mine", "me", "I"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Victory' so‘zining ma’nosi nima?", opts: ["G‘alaba", "Mag‘lubiyat", "Musobaqa", "Mashq"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Take' fe’lining Past Simple shakli qaysi?", opts: ["Taked", "Took", "Taken", "Taking"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Polite' so‘zining tarjimasi nima?", opts: ["Odobli / Muloyim", "Qattiqqo‘l", "Jiddiy", "Sokin"], ans: 0 },
+      { subj: "Ingliz tili", q: "They have lived here ___ 2018.", opts: ["for", "since", "from", "at"], ans: 1 },
+      { subj: "Ingliz tili", q: "'Solution' so‘zining ma’nosi nima?", opts: ["Yechim", "Muammo", "Savol", "Reja"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Bad' sifatining eng yuqori darajasi (superlative) qaysi?", opts: ["Badder", "Worse", "Worst", "Baddest"], ans: 2 },
 
-      if (!voices.length) {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Brauzer standart ovozi (uz-UZ)';
-        voiceSelect.appendChild(opt);
-        return;
+      // BIOLOGIYA (50 ta)
+      { subj: "Biologiya", q: "Oqsilning asosiy qurilish materiali nima?", opts: ["Glyukoza", "Aminokislotalar", "Yog‘ kislotalari", "Kraxmal"], ans: 1 },
+      { subj: "Biologiya", q: "Fotosintez jarayoni o‘simlikda qayerda kechadi?", opts: ["Ildizda", "Bargdagi xloroplastda", "Poyada", "Gulda"], ans: 1 },
+      { subj: "Biologiya", q: "Hujayraning 'energiya stansiyasi' qaysi organoid?", opts: ["Mitoxondriya", "Yadro", "Ribosoma", "Lizosoma"], ans: 0 },
+      { subj: "Biologiya", q: "Inson organizmidagi eng katta organ qaysi?", opts: ["Jigar", "Teri", "O‘pka", "Yurak"], ans: 1 },
+      { subj: "Biologiya", q: "Qonning kislorod tashiydigan hujayrasi qaysi?", opts: ["Eritrotsit", "Leykotsit", "Trombotsit", "Plazma"], ans: 0 },
+      { subj: "Biologiya", q: "Odam yuragi nechta kameradan iborat?", opts: ["2 ta", "3 ta", "4 ta", "5 ta"], ans: 2 },
+      { subj: "Biologiya", q: "Irsiy axborotni saqlovchi molekula qaysi?", opts: ["DNK", "ATF", "Glyukoza", "Lipid"], ans: 0 },
+      { subj: "Biologiya", q: "O‘simlik hujayrasini hayvon hujayrasidan ajratib turuvchi qism qaysi?", opts: ["Sellyuloza qobiq va xloroplast", "Mitoxondriya", "Ribosoma", "Sitoplazma"], ans: 0 },
+      { subj: "Biologiya", q: "Odam skeletida taxminan nechta suyak bor?", opts: ["106 ta", "206 ta", "306 ta", "406 ta"], ans: 1 },
+      { subj: "Biologiya", q: "Nafas olish tizimining asosiy organi qaysi?", opts: ["O‘pka", "Buyrak", "Jigar", "Oshqozon"], ans: 0 },
+      { subj: "Biologiya", q: "Qon ivishida ishtirok etuvchi qon shaklli elementi qaysi?", opts: ["Trombotsit", "Eritrotsit", "Leykotsit", "Gemoglobin"], ans: 0 },
+      { subj: "Biologiya", q: "Organizmni mikroblardan himoya qiluvchi qon hujayrasi qaysi?", opts: ["Leykotsit", "Eritrotsit", "Trombotsit", "Plazma"], ans: 0 },
+      { subj: "Biologiya", q: "O‘simliklar ildizi tuproqdan nima shimib oladi?", opts: ["Suv va mineral tuzlar", "Faqat kislorod", "Faqat kraxmal", "Faqat yog‘lar"], ans: 0 },
+      { subj: "Biologiya", q: "Hujayrada oqsil sintezini amalga oshiruvchi organoid qaysi?", opts: ["Ribosoma", "Vakuola", "Sentriola", "Lizosoma"], ans: 0 },
+      { subj: "Biologiya", q: "Inson miyasining muvozanatni boshqaruvchi qismi qaysi?", opts: ["Miyacha", "Uzunchoq miya", "Orqa miya", "O‘rta miya"], ans: 0 },
+      { subj: "Biologiya", q: "Ko‘zning yorug‘lik sezuvchi ichki qavati nima deb ataladi?", opts: ["To‘r parda", "Shox parda", "Tomirli parda", "Gavhar"], ans: 0 },
+      { subj: "Biologiya", q: "Quyosh nuri ta’sirida terida qaysi vitamin hosil bo‘ladi?", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], ans: 2 },
+      { subj: "Biologiya", q: "Odamda nechta juft xromosoma mavjud?", opts: ["22 juft", "23 juft", "24 juft", "46 juft"], ans: 1 },
+      { subj: "Biologiya", q: "Fotosintez natijasida atmosferaga qaysi gaz ajralib chiqadi?", opts: ["Kislorod", "Karbonat angidrid", "Azot", "Metan"], ans: 0 },
+      { subj: "Biologiya", q: "Zamburug‘larni o‘rganuvchi fan nima deb ataladi?", opts: ["Mikologiya", "Botanika", "Zoologiya", "Anatomiya"], ans: 0 },
+      { subj: "Biologiya", q: "Sutemizuvchilar sinfiga kiruvchi hayvon qaysi?", opts: ["Delfin", "Akula", "Timsoh", "Burgut"], ans: 0 },
+      { subj: "Biologiya", q: "Qon guruhlarini kashf etgan olim kim?", opts: ["Karl Landshteyner", "Charlz Darvin", "Gregor Mendel", "Lui Paster"], ans: 0 },
+      { subj: "Biologiya", q: "Irsiyat qonunlarini kashf etgan olim kim?", opts: ["Gregor Mendel", "Ivan Pavlov", "Robert Guk", "Karl Linney"], ans: 0 },
+      { subj: "Biologiya", q: "Hujayrani birinchi bo‘lib kashf etgan olim kim?", opts: ["Robert Guk", "Charlz Darvin", "Antoni van Levenguk", "Lui Paster"], ans: 0 },
+      { subj: "Biologiya", q: "Odam organizmidagi eng katta bez qaysi?", opts: ["Jigar", "Oshqozon osti bezi", "Qalqonsimon bez", "Gipofiz"], ans: 0 },
+      { subj: "Biologiya", q: "Tirik organizmlarning tashqi ta’sirga javob reaksiyasi nima deyiladi?", opts: ["Refleks", "Metabolizm", "Evolyutsiya", "Mutatsiya"], ans: 0 },
+      { subj: "Biologiya", q: "O‘simliklarning yashil rangini ta’minlovchi pigment nima?", opts: ["Xlorofill", "Karotin", "Gemoglobin", "Melanin"], ans: 0 },
+      { subj: "Biologiya", q: "Hasharotlarning nechta oyog‘i bo‘ladi?", opts: ["4 ta", "6 ta", "8 ta", "10 ta"], ans: 1 },
+      { subj: "Biologiya", q: "O‘rgimchaksimonlarning nechta oyog‘i bo‘ladi?", opts: ["6 ta", "8 ta", "10 ta", "12 ta"], ans: 1 },
+      { subj: "Biologiya", q: "Qaysi qon tomirlari qonni yurakdan a’zolarga olib boradi?", opts: ["Arteriyalar", "Venalar", "Kapillyarlar", "Limfa tomirlari"], ans: 0 },
+      { subj: "Biologiya", q: "Qonni a’zolardan yurakka qaytaruvchi tomirlar qaysilar?", opts: ["Venalar", "Arteriyalar", "Aorta", "Kapillyarlar"], ans: 0 },
+      { subj: "Biologiya", q: "Odam organizmidagi eng yirik arteriya qaysi?", opts: ["Aorta", "O‘pka arteriyasi", "Uyqu arteriyasi", "Buyrak arteriyasi"], ans: 0 },
+      { subj: "Biologiya", q: "O‘simliklar dunyosini o‘rganuvchi fan qaysi?", opts: ["Botanika", "Zoologiya", "Ekologiya", "Sitologiya"], ans: 0 },
+      { subj: "Biologiya", q: "Hujayrani o‘rganuvchi fan nima deb ataladi?", opts: ["Sitologiya", "Gistologiya", "Genetika", "Fiziologiya"], ans: 0 },
+      { subj: "Biologiya", q: "Bakteriyalarda shakllangan yadro bo‘lmagani uchun ular qanday organizm deyiladi?", opts: ["Prokariot", "Eukariot", "Ko‘p hujayrali", "Zamburug‘"], ans: 0 },
+      { subj: "Biologiya", q: "O‘t (safro) qaysi organda ishlab chiqariladi?", opts: ["Jigarda", "Oshqozonda", "Buyrakda", "Taloqda"], ans: 0 },
+      { subj: "Biologiya", q: "Ayirish tizimining asosiy juft organi qaysi?", opts: ["Buyraklar", "O‘pka", "Jigar", "Ichak"], ans: 0 },
+      { subj: "Biologiya", q: "Suyaklarning bir-biriga harakatchan birikishi nima deyiladi?", opts: ["Bo‘g‘im", "Chok", "Pay", "Tog‘ay"], ans: 0 },
+      { subj: "Biologiya", q: "Gulli o‘simliklarning ko‘payish organi qaysi?", opts: ["Gul", "Barg", "Poya", "Ildiz"], ans: 0 },
+      { subj: "Biologiya", q: "Qaysi gaz atmosferada eng ko‘p ulushni (78%) egallaydi?", opts: ["Azot", "Kislorod", "Karbonat angidrid", "Vodorod"], ans: 0 },
+      { subj: "Biologiya", q: "Qalqonsimon bez gormonlari tarkibiga qaysi element kiradi?", opts: ["Yod", "Temir", "Kalsiy", "Natriy"], ans: 0 },
+      { subj: "Biologiya", q: "Gemoglobin tarkibida qaysi metall elementi mavjud?", opts: ["Temir", "Mis", "Rux", "Magniy"], ans: 0 },
+      { subj: "Biologiya", q: "Vitamin C yetishmasligidan kelib chiqadigan kasallik qaysi?", opts: ["Singa", "Raxit", "Kamqonlik", "Shabko‘rlik"], ans: 0 },
+      { subj: "Biologiya", q: "Odamda nechta sut tishi bo‘ladi?", opts: ["20 ta", "28 ta", "32 ta", "16 ta"], ans: 0 },
+      { subj: "Biologiya", q: "Katta yoshli odamda nechta doimiy tish bo‘ladi?", opts: ["28–32 ta", "20 ta", "24 ta", "36 ta"], ans: 0 },
+      { subj: "Biologiya", q: "Baliqlarning nafas olish organi qaysi?", opts: ["Jabra", "O‘pka", "Teri", "Traxeya"], ans: 0 },
+      { subj: "Biologiya", q: "Qushlarning tana harorati qanday?", opts: ["Doimiy issiq", "O‘zgaruvchan", "Sovuq", "Faqat yozda issiq"], ans: 0 },
+      { subj: "Biologiya", q: "Eshitish va muvozanat organi qaysi?", opts: ["Quloq", "Ko‘z", "Burun", "Til"], ans: 0 },
+      { subj: "Biologiya", q: "DNK qo‘sh spiralini kashf etgan olimlar kimlar?", opts: ["Uotson va Krik", "Darvin va Uolles", "Mendel va Morgan", "Guk va Levenguk"], ans: 0 },
+      { subj: "Biologiya", q: "Tabiatni muhofaza qilish va organizmlarning muhit bilan aloqasini o‘rganuvchi fan qaysi?", opts: ["Ekologiya", "Anatomiya", "Mikrobiologiya", "Embriologiya"], ans: 0 },
+
+      // INFORMATIKA (50 ta)
+      { subj: "Informatika", q: "HTML fayllar qanday kengaytmaga ega bo‘ladi?", opts: [".mp3", ".html", ".exe", ".zip"], ans: 1 },
+      { subj: "Informatika", q: "1 Kilobayt (KB) nechta baytga teng?", opts: ["100 bayt", "512 bayt", "1024 bayt", "2000 bayt"], ans: 2 },
+      { subj: "Informatika", q: "Nusxalangan matnni joylashtirish tugmalari qaysi?", opts: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + P"], ans: 1 },
+      { subj: "Informatika", q: "Kompyuterning asosiy hisoblash qurilmasi qaysi?", opts: ["Monitor", "Protsessor (CPU)", "Klaviatura", "Sichqoncha"], ans: 1 },
+      { subj: "Informatika", q: "Veb-saytlarni ochadigan dastur nima deyiladi?", opts: ["Brauzer", "Arxivator", "Drayver", "Antivirus"], ans: 0 },
+      { subj: "Informatika", q: "1 bayt necha bitdan iborat?", opts: ["4 bit", "8 bit", "16 bit", "32 bit"], ans: 1 },
+      { subj: "Informatika", q: "Oxirgi amalni bekor qilish (Undo) tugmalari qaysi?", opts: ["Ctrl + Z", "Ctrl + Y", "Ctrl + S", "Ctrl + A"], ans: 0 },
+      { subj: "Informatika", q: "Hujjatni saqlash uchun qaysi klaviatura kombinatsiyasi ishlatiladi?", opts: ["Ctrl + S", "Ctrl + O", "Ctrl + N", "Ctrl + F"], ans: 0 },
+      { subj: "Informatika", q: "Barcha matnni belgilash (Select All) tugmalari qaysi?", opts: ["Ctrl + A", "Ctrl + B", "Ctrl + U", "Ctrl + I"], ans: 0 },
+      { subj: "Informatika", q: "Veb-sahifalarga dizayn va rang berish tili qaysi?", opts: ["CSS", "SQL", "C++", "BIOS"], ans: 0 },
+      { subj: "Informatika", q: "Veb-sahifalarni interaktiv qiluvchi dasturlash tili qaysi?", opts: ["JavaScript", "HTML", "PNG", "PDF"], ans: 0 },
+      { subj: "Informatika", q: "Kompyuterning tezkor xotirasi qanday nomlanadi?", opts: ["RAM", "ROM", "HDD", "SSD"], ans: 0 },
+      { subj: "Informatika", q: "1 Megabayt (MB) nechta Kilobaytga (KB) teng?", opts: ["1000 KB", "1024 KB", "512 KB", "2048 KB"], ans: 1 },
+      { subj: "Informatika", q: "1 Gigabayt (GB) nechta Megabaytga (MB) teng?", opts: ["1024 MB", "100 MB", "500 MB", "2048 MB"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi qurilma ma’lumot chiqarish qurilmasi hisoblanadi?", opts: ["Monitor va printer", "Klaviatura", "Skaner", "Mikrofon"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi qurilma ma’lumot kiritish qurilmasi hisoblanadi?", opts: ["Klaviatura va sichqoncha", "Printer", "Kalonka", "Proyektor"], ans: 0 },
+      { subj: "Informatika", q: "Ikkilik sanoq tizimida qaysi raqamlar ishlatiladi?", opts: ["0 va 1", "0 dan 7 gacha", "0 dan 9 gacha", "1 va 2"], ans: 0 },
+      { subj: "Informatika", q: "O‘nlik sanoq tizimidagi 5 soni ikkilik sanoq tizimida qanday yoziladi?", opts: ["101", "110", "100", "111"], ans: 0 },
+      { subj: "Informatika", q: "O‘nlik sanoq tizimidagi 8 soni ikkilik tizimda qanday yoziladi?", opts: ["1000", "1010", "1100", "111"], ans: 0 },
+      { subj: "Informatika", q: "Operatsion tizimga misol keltiring.", opts: ["Windows, Linux, macOS", "Google Chrome", "Microsoft Word", "Adobe Photoshop"], ans: 0 },
+      { subj: "Informatika", q: "Algoritm nima?", opts: ["Maqsadga erishish uchun aniq buyruqlar ketma-ketligi", "Kompyuter korpusi", "Internet tezligi", "Rasm formati"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi kengaytma rasm fayliga tegishli?", opts: [".jpg / .png", ".mp3", ".docx", ".xlsx"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi kengaytma audio faylga tegishli?", opts: [".mp3", ".jpg", ".txt", ".html"], ans: 0 },
+      { subj: "Informatika", q: "Fayllarni siqish (arxivlash) dasturi qaysi?", opts: ["WinRAR / 7-Zip", "Paint", "Calculator", "Notepad"], ans: 0 },
+      { subj: "Informatika", q: "Kompyuterni zararli dasturlardan himoya qiluvchi dastur nima?", opts: ["Antivirus", "Brauzer", "Kompilyator", "Arxivator"], ans: 0 },
+      { subj: "Informatika", q: "Internet tarmog‘ida sayt manzili nima deb ataladi?", opts: ["URL", "CPU", "USB", "BIOS"], ans: 0 },
+      { subj: "Informatika", q: "Qidiruv tizimiga misol keltiring.", opts: ["Google", "Windows", "Excel", "Telegram"], ans: 0 },
+      { subj: "Informatika", q: "Elektron jadvallar bilan ishlash dasturi qaysi?", opts: ["Microsoft Excel", "Microsoft Word", "Microsoft Paint", "VLC Player"], ans: 0 },
+      { subj: "Informatika", q: "Matn muharriri dasturi qaysi?", opts: ["Microsoft Word", "Excel", "PowerPoint", "Access"], ans: 0 },
+      { subj: "Informatika", q: "Taqdimotlar (slaydlar) yaratish dasturi qaysi?", opts: ["Microsoft PowerPoint", "Word", "Excel", "Notepad"], ans: 0 },
+      { subj: "Informatika", q: "HTML tilida eng katta sarlavha tegi qaysi?", opts: ["<h1>", "<h6>", "<p>", "<br>"], ans: 0 },
+      { subj: "Informatika", q: "HTML tilida havola (link) yaratish tegi qaysi?", opts: ["<a>", "<img>", "<div>", "<ul>"], ans: 0 },
+      { subj: "Informatika", q: "HTML tilida rasm joylashtirish tegi qaysi?", opts: ["<img>", "<image>", "<pic>", "<src>"], ans: 0 },
+      { subj: "Informatika", q: "Python dasturlash tilida ekranga matn chiqarish funksiyasi qaysi?", opts: ["print()", "echo()", "write()", "show()"], ans: 0 },
+      { subj: "Informatika", q: "Klaviatura yordamida matnni kesib olish (Cut) tugmalari qaysi?", opts: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"], ans: 0 },
+      { subj: "Informatika", q: "Ma’lumotlarni uzoq muddat saqlovchi qurilma qaysi?", opts: ["SSD / Qattiq disk (HDD)", "RAM", "Protsessor", "Kesh xotira"], ans: 0 },
+      { subj: "Informatika", q: "Simsiz lokal tarmoq texnologiyasi nima deb ataladi?", opts: ["Wi-Fi", "HDMI", "VGA", "SATA"], ans: 0 },
+      { subj: "Informatika", q: "Kuchli parol qanday bo‘lishi kerak?", opts: ["Harflar, raqamlar va maxsus belgilardan iborat", "Faqat 123456", "Faqat ism", "Faqat tug‘ilgan yil"], ans: 0 },
+      { subj: "Informatika", q: "Sun’iy intellekt ingliz tilida qanday qisqartiriladi?", opts: ["AI (Artificial Intelligence)", "IT", "OS", "IP"], ans: 0 },
+      { subj: "Informatika", q: "Tarmoqdagi har bir qurilmaning noyob raqamli manzili nima?", opts: ["IP-manzil", "URL", "HTML", "RAM"], ans: 0 },
+      { subj: "Informatika", q: "1 Terabayt (TB) nechta Gigabaytga (GB) teng?", opts: ["1024 GB", "100 GB", "512 GB", "2048 GB"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi tugma kursordan chapdagi belgini o‘chiradi?", opts: ["Backspace", "Enter", "Shift", "Tab"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi tugma yangi qatorga o‘tish yoki buyruqni tasdiqlash uchun bosiladi?", opts: ["Enter", "Esc", "Caps Lock", "Alt"], ans: 0 },
+      { subj: "Informatika", q: "Katta harflar rejimini yoqib-o‘chiruvchi tugma qaysi?", opts: ["Caps Lock", "Num Lock", "Scroll Lock", "Insert"], ans: 0 },
+      { subj: "Informatika", q: "Bulutli xotira (Cloud storage) xizmatiga misol qaysi?", opts: ["Google Drive", "Paint", "BIOS", "Task Manager"], ans: 0 },
+      { subj: "Informatika", q: "Dastur kodidagi xatolarni topish va tuzatish jarayoni nima deyiladi?", opts: ["Debugging", "Compiling", "Rendering", "Uploading"], ans: 0 },
+      { subj: "Informatika", q: "GitHub nima uchun ishlatiladi?", opts: ["Dastur kodlarini saqlash va hamkorlikda ishlash uchun", "Video montaj qilish uchun", "Musiqa tinglash uchun", "Rasm chizish uchun"], ans: 0 },
+      { subj: "Informatika", q: "Qaysi dasturlash tili ko‘pincha sun’iy intellekt va ma’lumotlar tahlilida qo‘llanadi?", opts: ["Python", "HTML", "CSS", "XML"], ans: 0 },
+      { subj: "Informatika", q: "Ma’lumotlar bazasi bilan ishlash tili qaysi?", opts: ["SQL", "CSS", "HTTP", "FTP"], ans: 0 },
+      { subj: "Informatika", q: "Veb-brauzerda joriy sahifani yangilash tugmasi qaysi?", opts: ["F5", "F1", "F12", "Esc"], ans: 0 }
+    ];
+
+    let totalScore = 0;
+    let selectedSubj = "Barchasi";
+    let stepIdx = 0;
+    let answeredFlag = false;
+    let timerSec = 20;
+    let timerHandle = null;
+
+    function goView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const el = document.getElementById(viewId);
+      if (el) el.classList.add("active");
+
+      const bar = document.getElementById("navBar");
+      if (viewId === "viewWelcome") {
+        bar.classList.remove("active");
+        clearInterval(timerHandle);
+      } else {
+        bar.classList.add("active");
       }
 
-      // Avval uz-UZ yoki o'zbekcha ovozlarni ustuvor qilib joylashtiramiz
-      const sorted = [...voices].sort((a, b) => {
-        const aUz = /uz/i.test(a.lang) || /uzbek/i.test(a.name) ? -1 : 0;
-        const bUz = /uz/i.test(b.lang) || /uzbek/i.test(b.name) ? -1 : 0;
-        return aUz - bUz;
-      });
-
-      sorted.forEach((v, idx) => {
-        const opt = document.createElement('option');
-        opt.value = voices.indexOf(v);
-        const isUz = /uz/i.test(v.lang) || /uzbek/i.test(v.name);
-        opt.textContent = `${isUz ? '★ [O‘ZBEKCHA] ' : ''}${v.name} (${v.lang})`;
-        if (idx === 0) opt.selected = true;
-        voiceSelect.appendChild(opt);
-      });
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (viewId === "viewHome") document.getElementById("nHome").classList.add("active");
+      if (viewId === "viewLessons") {
+        document.getElementById("nLessons").classList.add("active");
+        renderLessons("Barchasi");
+      }
+      if (viewId === "viewQuiz") {
+        document.getElementById("nQuiz").classList.add("active");
+        renderQuizCard();
+      }
+      if (viewId === "viewRank") {
+        document.getElementById("nRank").classList.add("active");
+        renderRankCards();
+      }
     }
 
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
+    function renderLessons(subjFilter) {
+      const list = subjFilter === "Barchasi"
+        ? lessonsData
+        : lessonsData.filter(l => l.subj === subjFilter);
 
-    rateRange.addEventListener('input', () => {
-      rateValue.textContent = `${Number(rateRange.value).toFixed(2)}x`;
-    });
+      document.getElementById("lessonCountBadge").textContent = `${list.length} dars`;
+      const container = document.getElementById("lessonsList");
+      container.innerHTML = "";
 
-    function renderBooks() {
-      booksGrid.innerHTML = '';
-      books.forEach((book) => {
-        const card = document.createElement('article');
-        card.className = 'book-card';
+      list.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "lesson-card";
         card.innerHTML = `
-          <div>
-            <div class="book-cover">${book.coverSvg}</div>
-            <div class="book-body">
-              <span class="badge">${book.tag}</span>
-              <h3>${book.title}</h3>
-              <div class="book-author">${book.author}</div>
-              <p class="book-desc">${book.summary}</p>
-            </div>
+          <div class="lesson-head">
+            <span class="lesson-subj">${item.subj}</span>
+            <span class="lesson-num">#${idx + 1}</span>
           </div>
-          <div class="book-actions">
-            <button class="btn-primary" onclick="selectBook('${book.id}', false)">O‘qish</button>
-            <button class="btn-accent" onclick="selectBook('${book.id}', true)">Tinglash</button>
-          </div>
+          <h4 class="lesson-title">${item.title}</h4>
+          <p class="lesson-body">${item.text}</p>
         `;
-        booksGrid.appendChild(card);
+        container.appendChild(card);
       });
     }
 
-    function selectBook(id, autoListen) {
-      const found = books.find((b) => b.id === id);
-      if (!found) return;
-      currentBook = found;
-      activeBadge.textContent = found.tag;
-      readerTitle.textContent = found.title;
-      readerContent.textContent = found.text;
-      quizPanel.style.display = 'none';
-      readerPanel.style.display = 'block';
-      stopSpeech();
-      if (autoListen) {
-        speakExpressively(found);
-      }
+    function filterLessons(subj, btnEl) {
+      document.querySelectorAll(".chip-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderLessons(subj);
     }
 
-    function stopSpeech() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+    function openSubject(subj) {
+      selectedSubj = subj;
+      stepIdx = 0;
+      goView("viewQuiz");
+      renderQuizCard();
     }
 
-    // Qiziqarli va o'zbekcha (uz-UZ) talaffuz bilan o'qish
-    function speakExpressively(book) {
-      if (!('speechSynthesis' in window)) {
-        voiceStatus.textContent = 'Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi.';
-        return;
-      }
-
-      stopSpeech();
-
-      const baseRate = parseFloat(rateRange.value) || 1.02;
-      const chunks = [
-        { text: book.intro, pitch: 1.15, rate: Math.min(1.3, baseRate + 0.05) },
-        ...book.text
-          .split(/\n+/)
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .map((line, i) => ({
-            text: line,
-            pitch: i % 2 === 0 ? 1.06 : 1.0,
-            rate: baseRate
-          }))
-      ];
-
-      const selectedIndex = voiceSelect.value !== '' ? Number(voiceSelect.value) : -1;
-      const chosenVoice = selectedIndex >= 0 && voices[selectedIndex] ? voices[selectedIndex] : null;
-      const hasUzVoice = voices.some((v) => /uz/i.test(v.lang) || /uzbek/i.test(v.name));
-
-      voiceStatus.textContent = hasUzVoice
-        ? 'O‘zbekcha ovoz bilan qiziqarli o‘qilmoqda...'
-        : 'Qurilmada alohida uz-UZ ovozi topilmasa ham, uz-UZ tili va jonli ohang bilan o‘qilmoqda.';
-
-      chunks.forEach((part, idx) => {
-        const utter = new SpeechSynthesisUtterance(part.text);
-        utter.lang = 'uz-UZ';
-        utter.pitch = part.pitch;
-        utter.rate = part.rate;
-        if (chosenVoice) {
-          utter.voice = chosenVoice;
-        }
-        if (idx === chunks.length - 1) {
-          utter.onend = () => {
-            voiceStatus.textContent = 'O‘qish yakunlandi. Endi testni sinab ko‘rishingiz mumkin!';
-          };
-        }
-        window.speechSynthesis.speak(utter);
-      });
+    function getPool() {
+      return selectedSubj === "Barchasi" ? quizData : quizData.filter(x => x.subj === selectedSubj);
     }
 
-    function openQuiz() {
-      stopSpeech();
-      quizTitle.textContent = `Test: ${currentBook.title}`;
-      quizBody.innerHTML = '';
-
-      currentBook.quiz.forEach((item, qIdx) => {
-        const wrap = document.createElement('div');
-        wrap.style.marginBottom = '18px';
-        wrap.innerHTML = `<p style="font-weight:700; margin-bottom:10px;">${qIdx + 1}. ${item.q}</p>`;
-
-        item.options.forEach((optText, oIdx) => {
-          const btn = document.createElement('button');
-          btn.className = 'quiz-option';
-          btn.textContent = optText;
-          btn.addEventListener('click', () => {
-            const siblingBtns = wrap.querySelectorAll('.quiz-option');
-            siblingBtns.forEach((b) => b.classList.remove('correct', 'wrong'));
-            if (oIdx === item.answer) {
-              btn.classList.add('correct');
-            } else {
-              btn.classList.add('wrong');
-              siblingBtns[item.answer].classList.add('correct');
-            }
+    function beginTimer(correctText) {
+      clearInterval(timerHandle);
+      timerSec = 20;
+      document.getElementById("qClock").textContent = `⏱ ${timerSec}s`;
+      timerHandle = setInterval(() => {
+        timerSec -= 1;
+        document.getElementById("qClock").textContent = `⏱ ${timerSec}s`;
+        if (timerSec <= 0 && !answeredFlag) {
+          clearInterval(timerHandle);
+          answeredFlag = true;
+          document.querySelectorAll(".choice-btn").forEach(b => {
+            if (b.dataset.correct === "1") b.classList.add("right");
           });
-          wrap.appendChild(btn);
-        });
-
-        quizBody.appendChild(wrap);
-      });
-
-      quizPanel.style.display = 'block';
-      quizPanel.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById("qNote").textContent = `Vaqt yakunlandi. To‘g‘ri javob: ${correctText}`;
+        }
+      }, 1000);
     }
 
-    document.getElementById('listen-btn').addEventListener('click', () => speakExpressively(currentBook));
-    document.getElementById('stop-btn').addEventListener('click', stopSpeech);
-    document.getElementById('open-quiz-btn').addEventListener('click', openQuiz);
-    document.getElementById('close-quiz-btn').addEventListener('click', () => {
-      quizPanel.style.display = 'none';
-    });
+    function syncAllScores() {
+      document.getElementById("uCoins").textContent = totalScore;
+      document.getElementById("qCoins").textContent = totalScore;
+      document.getElementById("pMyVal").textContent = totalScore;
+      document.getElementById("uLevel").textContent = Math.floor(totalScore / 100) + 1;
+    }
 
-    document.getElementById('theme-btn').addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-    });
+    function renderQuizCard() {
+      const pool = getPool();
+      if (stepIdx >= pool.length) stepIdx = 0;
+      const qObj = pool[stepIdx];
+      answeredFlag = false;
 
-    renderBooks();
-    selectBook(books[0].id, false);
+      document.getElementById("qSubjName").textContent = qObj.subj;
+      document.getElementById("qIndexText").textContent = `Savol ${stepIdx + 1} / ${pool.length}`;
+      document.getElementById("qTitleText").textContent = qObj.q;
+      document.getElementById("qNote").textContent = "";
+
+      const correctText = qObj.opts[qObj.ans];
+      const shuffled = qObj.opts
+        .map((txt, idx) => ({ txt, isRight: idx === qObj.ans }))
+        .sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById("qChoices");
+      box.innerHTML = "";
+
+      shuffled.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = item.txt;
+        btn.dataset.correct = item.isRight ? "1" : "0";
+        btn.onclick = () => {
+          if (answeredFlag) return;
+          answeredFlag = true;
+          clearInterval(timerHandle);
+          if (item.isRight) {
+            btn.classList.add("right");
+            totalScore += 20;
+            syncAllScores();
+            document.getElementById("qNote").textContent = "To‘g‘ri javob (+20 ball)";
+          } else {
+            btn.classList.add("wrong");
+            box.querySelectorAll(".choice-btn").forEach(b => {
+              if (b.dataset.correct === "1") b.classList.add("right");
+            });
+            document.getElementById("qNote").textContent = `Noto‘g‘ri. To‘g‘ri javob: ${correctText}`;
+          }
+        };
+        box.appendChild(btn);
+      });
+
+      beginTimer(correctText);
+    }
+
+    function moveNextQuestion() {
+      const pool = getPool();
+      stepIdx = (stepIdx + 1) % pool.length;
+      renderQuizCard();
+    }
+
+    function renderRankCards() {
+      syncAllScores();
+      const rows = [
+        { pos: "#4", name: "Aziza", pts: 280 },
+        { pos: "#5", name: "Sardor", pts: 220 },
+        { pos: "#6", name: "Malika", pts: 160 }
+      ];
+      const box = document.getElementById("rankList");
+      box.innerHTML = "";
+      rows.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "rank-card";
+        div.innerHTML = `<span>${r.pos} ${r.name}</span><span>🪙 ${r.pts}</span>`;
+        box.appendChild(div);
+      });
+    }
+
+    renderLessons("Barchasi");
+    syncAllScores();
   </script>
 </body>
 </html>
